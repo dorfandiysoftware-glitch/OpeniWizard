@@ -14,11 +14,15 @@ A modern take on the old "click and install" program catalogs. Pick programs, ge
 
 ## Status
 Stage 1: catalog data model + first tab, **Browsers** (`catalog/browsers.json`), with tests.
-The desktop app (Windows 10/11 first, single portable `.exe`) comes next.
+Stage 2 (now): desktop shell for Windows 10/11 — a single portable `.exe` (OpeniWizard itself is
+portable; the programs it installs are installed normally). The list shows each browser with its
+licence and a FOSS / OSS / Closed badge; the button opens the official download page. Silent install
+from the official server with host and hash checks comes next.
 
 ## Layout
 - `catalog/` — JSON catalog, one file per tab
 - `crates/openiwizard-catalog` — data model and validator (`cargo test`)
 
 ## Licence
-Not chosen yet.
+GPL-3.0 (see `LICENSE`). Catalog licences are shown as stated by the maintainer unless `license_source`
+is `evidence_url`.

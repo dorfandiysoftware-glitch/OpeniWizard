@@ -19,20 +19,11 @@ pub enum Openness {
     Closed,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
-#[serde(rename_all = "lowercase")]
-pub enum Portable {
-    Yes,
-    No,
-    Unknown,
-}
-
 #[derive(Debug, Clone, Deserialize)]
 pub struct PlatformInfo {
     /// Oldest supported OS version ("xp", "vista", "7", "8", "8.1", "10", "11").
     pub min: String,
     pub arch: Vec<String>,
-    pub portable: Portable,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -44,6 +35,10 @@ pub struct App {
     pub openness_verified: bool,
     #[serde(default)]
     pub evidence_url: Option<String>,
+    /// Licence name as shown to the user.
+    pub license: String,
+    /// "evidence_url" (checked against the project) or "user" (told by the maintainer, not yet checked).
+    pub license_source: String,
     pub engine: String,
     pub homepage: String,
     pub download_page: String,
@@ -82,6 +77,12 @@ impl Category {
             }
             if app.openness_verified && app.evidence_url.as_deref().unwrap_or("").is_empty() {
                 errs.push(format!("{id}: verified openness needs evidence_url"));
+            }
+            if app.license.is_empty() {
+                errs.push(format!("{id}: license is empty"));
+            }
+            if app.license_source != "user" && app.license_source != "evidence_url" {
+                errs.push(format!("{id}: license_source must be user or evidence_url"));
             }
             if app.official_hosts.is_empty() {
                 errs.push(format!("{id}: official_hosts is empty"));

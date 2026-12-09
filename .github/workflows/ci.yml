@@ -2,10 +2,21 @@ name: ci
 on:
   push:
   pull_request:
+  workflow_dispatch:
 jobs:
   catalog:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - run: cargo test --all
+      - run: cargo test -p openiwizard-catalog
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release -p openiwizard-app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openiwizard-windows
+          path: target/release/openiwizard.exe

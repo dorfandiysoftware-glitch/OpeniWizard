@@ -1,0 +1,18 @@
+[package]
+name = "openiwizard-app"
+version = "0.1.0"
+edition = "2021"
+description = "OpeniWizard desktop shell (Windows 10/11 first)"
+build = "build.rs"
+
+[[bin]]
+name = "openiwizard"
+path = "src/main.rs"
+
+[dependencies]
+openiwizard-catalog = { path = "../openiwizard-catalog" }
+slint = { version = "1", default-features = false, features = ["std", "backend-winit", "renderer-software", "compat-1-2"] }
+open = "5"
+
+[build-dependencies]
+slint-build = "1"

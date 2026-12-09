@@ -1,0 +1,102 @@
+import { Button, ScrollView } from "std-widgets.slint";
+
+export struct AppItem {
+    id: string,
+    name: string,
+    license: string,
+    openness: string,   // "foss" | "oss" | "closed"
+    verified: bool,
+    engine: string,
+    note: string,
+}
+
+component Badge inherits Rectangle {
+    in property <string> kind;
+    in property <bool> verified;
+    height: 22px;
+    width: label.preferred-width + 20px;
+    border-radius: 11px;
+    background: kind == "foss" ? #1f6f43 : kind == "oss" ? #8a6a14 : #7a2a2a;
+    label := Text {
+        text: (kind == "foss" ? "FOSS" : kind == "oss" ? "OSS" : "Closed source") + (verified ? "" : " ?");
+        color: white;
+        font-size: 12px;
+        font-weight: 700;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+}
+
+export component MainWindow inherits Window {
+    title: "OpeniWizard";
+    preferred-width: 820px;
+    preferred-height: 640px;
+    min-width: 560px;
+    min-height: 420px;
+    background: #16161c;
+
+    in property <string> tab-title: "Браузери";
+    in property <[AppItem]> apps;
+    callback open-official(string);
+
+    VerticalLayout {
+        padding: 16px;
+        spacing: 12px;
+
+        HorizontalLayout {
+            spacing: 10px;
+            Text { text: "OpeniWizard"; color: white; font-size: 22px; font-weight: 700; vertical-alignment: center; }
+            Rectangle { horizontal-stretch: 1; }
+            Rectangle {
+                height: 30px;
+                width: 120px;
+                border-radius: 15px;
+                background: #2b2b36;
+                Text { text: tab-title; color: white; font-size: 14px; horizontal-alignment: center; vertical-alignment: center; }
+            }
+        }
+
+        Text {
+            text: "Програми завантажуються лише з офіційних сайтів. \"?\" біля позначки означає, що ліцензію ще не звірено з проєктом.";
+            color: #a8a8b8;
+            font-size: 12px;
+            wrap: word-wrap;
+        }
+
+        ScrollView {
+            vertical-stretch: 1;
+            VerticalLayout {
+                spacing: 8px;
+                for app in apps: Rectangle {
+                    background: #22222b;
+                    border-radius: 10px;
+                    height: 74px;
+                    HorizontalLayout {
+                        padding: 12px;
+                        spacing: 12px;
+                        VerticalLayout {
+                            horizontal-stretch: 1;
+                            spacing: 4px;
+                            HorizontalLayout {
+                                spacing: 8px;
+                                Text { text: app.name; color: white; font-size: 16px; font-weight: 600; vertical-alignment: center; }
+                                Badge { kind: app.openness; verified: app.verified; }
+                                Rectangle { horizontal-stretch: 1; }
+                            }
+                            Text {
+                                text: app.license + " · " + app.engine + (app.note != "" ? " · " + app.note : "");
+                                color: #a8a8b8;
+                                font-size: 12px;
+                                overflow: elide;
+                            }
+                        }
+                        Button {
+                            text: "Офіційна сторінка";
+                            clicked => { root.open-official(app.id); }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -32,14 +32,27 @@ fn closed_source_browsers() {
 #[test]
 fn validator_rejects_foreign_host_and_duplicates() {
     let bad = r#"{"category":"x","title":"x","apps":[
-      {"id":"a","name":"A","openness":"foss","openness_verified":true,"engine":"e",
+      {"id":"a","name":"A","openness":"foss","openness_verified":true,"engine":"e","license":"MIT","license_source":"user",
        "homepage":"https://a.example","download_page":"https://evil.example/a",
-       "official_hosts":["a.example"],"platforms":{"windows":{"min":"10","arch":["x64"],"portable":"no"}}},
-      {"id":"a","name":"A2","openness":"closed","openness_verified":false,"engine":"e",
+       "official_hosts":["a.example"],"platforms":{"windows":{"min":"10","arch":["x64"]}}},
+      {"id":"a","name":"A2","openness":"closed","openness_verified":false,"engine":"e","license":"MIT","license_source":"user",
        "homepage":"http://a.example","download_page":"https://a.example",
-       "official_hosts":["a.example"],"platforms":{"windows":{"min":"95","arch":["x64"],"portable":"no"}}}]}"#;
+       "official_hosts":["a.example"],"platforms":{"windows":{"min":"95","arch":["x64"]}}}]}"#;
     let errs = Category::parse(bad).unwrap().validate();
     for needle in ["duplicate id", "not in official_hosts", "needs evidence_url", "must be an https URL", "unknown windows version"] {
         assert!(errs.iter().any(|e| e.contains(needle)), "{needle} not reported: {errs:#?}");
     }
+}
+
+#[test]
+fn licenses_match_what_the_maintainer_stated() {
+    let c = browsers();
+    let lic = |id: &str| c.apps.iter().find(|a| a.id == id).unwrap().license.clone();
+    assert_eq!(lic("brave"), "MPL-2.0");
+    assert_eq!(lic("helium"), "GPL-3.0");
+    assert_eq!(lic("ungoogled-chromium"), "BSD-3-Clause");
+    assert!(lic("tor").contains("MPL"));
+    // only Helium was checked against its repository
+    let verified: Vec<_> = c.apps.iter().filter(|a| a.openness_verified).map(|a| a.id.as_str()).collect();
+    assert_eq!(verified, ["helium"]);
 }
