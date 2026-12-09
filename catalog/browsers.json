@@ -1,0 +1,91 @@
+{
+  "category": "browsers",
+  "title": "Браузери",
+  "apps": [
+    {
+      "id": "edge", "name": "Microsoft Edge", "openness": "closed", "openness_verified": false,
+      "engine": "Chromium", "homepage": "https://www.microsoft.com/edge", "download_page": "https://www.microsoft.com/edge/download",
+      "official_hosts": ["microsoft.com", "www.microsoft.com", "msedge.sf.dl.delivery.mp.microsoft.com"],
+      "platforms": { "windows": { "min": "10", "arch": ["x64", "arm64"], "portable": "no" } },
+      "notes": "Закритий код (на основі Chromium)."
+    },
+    {
+      "id": "chrome", "name": "Google Chrome", "openness": "closed", "openness_verified": false,
+      "engine": "Chromium", "homepage": "https://www.google.com/chrome", "download_page": "https://www.google.com/chrome/",
+      "official_hosts": ["google.com", "www.google.com", "dl.google.com"],
+      "platforms": { "windows": { "min": "10", "arch": ["x64", "arm64"], "portable": "no" } },
+      "notes": "Закритий код (на основі Chromium)."
+    },
+    {
+      "id": "opera", "name": "Opera", "openness": "closed", "openness_verified": false,
+      "engine": "Chromium", "homepage": "https://www.opera.com", "download_page": "https://www.opera.com/download",
+      "official_hosts": ["opera.com", "www.opera.com", "download.opera.com", "net.geo.opera.com"],
+      "platforms": { "windows": { "min": "10", "arch": ["x64", "arm64"], "portable": "yes" } },
+      "notes": "Закритий код. Portable-режим є в інсталяторі (не перевірено)."
+    },
+    {
+      "id": "opera-gx", "name": "Opera GX", "openness": "closed", "openness_verified": false,
+      "engine": "Chromium", "homepage": "https://www.opera.com/gx", "download_page": "https://www.opera.com/gx",
+      "official_hosts": ["opera.com", "www.opera.com", "download.opera.com", "net.geo.opera.com"],
+      "platforms": { "windows": { "min": "10", "arch": ["x64"], "portable": "unknown" } },
+      "notes": "Закритий код."
+    },
+    {
+      "id": "chromium", "name": "Chromium", "openness": "foss", "openness_verified": false,
+      "engine": "Chromium", "homepage": "https://www.chromium.org", "download_page": "https://www.chromium.org/getting-involved/download-chromium/",
+      "official_hosts": ["chromium.org", "www.chromium.org", "commondatastorage.googleapis.com"],
+      "platforms": { "windows": { "min": "10", "arch": ["x64"], "portable": "yes" } },
+      "notes": "Офіційні збірки — лише снапшоти; стабільного інсталятора немає. Потрібне окреме рішення."
+    },
+    {
+      "id": "ungoogled-chromium", "name": "Ungoogled Chromium", "openness": "foss", "openness_verified": false,
+      "engine": "Chromium", "homepage": "https://ungoogled-software.github.io", "download_page": "https://ungoogled-software.github.io/ungoogled-chromium-binaries/",
+      "official_hosts": ["ungoogled-software.github.io", "github.com"],
+      "platforms": { "windows": { "min": "10", "arch": ["x64", "arm64"], "portable": "yes" } },
+      "notes": "Двійкові файли надають учасники проєкту, а не сам проєкт. Це треба показувати."
+    },
+    {
+      "id": "brave", "name": "Brave", "openness": "foss", "openness_verified": false,
+      "engine": "Chromium", "homepage": "https://brave.com", "download_page": "https://brave.com/download/",
+      "official_hosts": ["brave.com", "laptop-updates.brave.com", "github.com"],
+      "platforms": { "windows": { "min": "10", "arch": ["x64", "arm64"], "portable": "no" } },
+      "notes": "Код відкритий. Ліцензію ще не звірено з репозиторієм."
+    },
+    {
+      "id": "helium", "name": "Helium", "openness": "foss", "openness_verified": true,
+      "evidence_url": "https://github.com/imputnet/helium",
+      "engine": "Chromium", "homepage": "https://helium.computer", "download_page": "https://helium.computer",
+      "official_hosts": ["helium.computer", "github.com"],
+      "platforms": { "windows": { "min": "10", "arch": ["x64"], "portable": "unknown" } },
+      "notes": "GPL-3.0 (з репозиторію). Створено на основі ungoogled-chromium."
+    },
+    {
+      "id": "firefox", "name": "Firefox", "openness": "foss", "openness_verified": false,
+      "engine": "Gecko", "homepage": "https://www.mozilla.org/firefox/", "download_page": "https://www.mozilla.org/firefox/new/",
+      "official_hosts": ["mozilla.org", "www.mozilla.org", "download.mozilla.org", "archive.mozilla.org", "ftp.mozilla.org"],
+      "platforms": { "windows": { "min": "10", "arch": ["x64", "x86", "arm64"], "portable": "no" } },
+      "notes": "Старі версії Windows: ESR на archive.mozilla.org."
+    },
+    {
+      "id": "zen", "name": "Zen", "openness": "foss", "openness_verified": false,
+      "engine": "Gecko", "homepage": "https://zen-browser.app", "download_page": "https://zen-browser.app/download",
+      "official_hosts": ["zen-browser.app", "github.com"],
+      "platforms": { "windows": { "min": "10", "arch": ["x64", "arm64"], "portable": "unknown" } },
+      "notes": "Ліцензію ще не звірено з репозиторієм."
+    },
+    {
+      "id": "librewolf", "name": "LibreWolf", "openness": "foss", "openness_verified": false,
+      "engine": "Gecko", "homepage": "https://librewolf.net", "download_page": "https://librewolf.net/installation/windows/",
+      "official_hosts": ["librewolf.net", "gitlab.com", "codeberg.org"],
+      "platforms": { "windows": { "min": "10", "arch": ["x64"], "portable": "yes" } },
+      "notes": "Portable-збірка існує (не перевірено на офіційному джерелі)."
+    },
+    {
+      "id": "tor", "name": "Tor Browser", "openness": "foss", "openness_verified": false,
+      "engine": "Gecko", "homepage": "https://www.torproject.org", "download_page": "https://www.torproject.org/download/",
+      "official_hosts": ["torproject.org", "www.torproject.org", "dist.torproject.org"],
+      "platforms": { "windows": { "min": "10", "arch": ["x64"], "portable": "yes" } },
+      "notes": "Не потребує встановлення за своєю природою."
+    }
+  ]
+}
