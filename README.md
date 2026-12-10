@@ -14,7 +14,7 @@ A modern take on the old "click and install" program catalogs. Pick programs, ge
 
 ## Status
 Stage 1: catalog data model + first tab, **Browsers** (`catalog/browsers.json`), with tests.
-Stage 2 (now): desktop shell for Windows 10/11 — a single portable `.exe` (OpeniWizard itself is
+Stage 2 (now): desktop shell for Windows 10/11 in the classic "WPI" layout (left action panel, categories as bars, a grid of selectable tiles) — a single portable `.exe` (OpeniWizard itself is
 portable; the programs it installs are installed normally). The list shows each browser with its
 licence and a FOSS / OSS / Closed badge; the button opens the official download page. Silent install
 from the official server with host and hash checks comes next.

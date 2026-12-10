@@ -1,100 +1,220 @@
-import { Button, ScrollView } from "std-widgets.slint";
+import { ScrollView } from "std-widgets.slint";
 
 export struct AppItem {
     id: string,
     name: string,
+    initial: string,
     license: string,
     openness: string,   // "foss" | "oss" | "closed"
     verified: bool,
     engine: string,
     note: string,
+    selected: bool,
+}
+
+export struct Section {
+    title: string,
+    apps: [AppItem],
 }
 
 component Badge inherits Rectangle {
     in property <string> kind;
     in property <bool> verified;
-    height: 22px;
-    width: label.preferred-width + 20px;
-    border-radius: 11px;
+    height: 18px;
+    width: label.preferred-width + 14px;
+    border-radius: 9px;
     background: kind == "foss" ? #1f6f43 : kind == "oss" ? #8a6a14 : #7a2a2a;
     label := Text {
-        text: (kind == "foss" ? "FOSS" : kind == "oss" ? "OSS" : "Closed source") + (verified ? "" : " ?");
+        text: (kind == "foss" ? "FOSS" : kind == "oss" ? "OSS" : "Closed") + (verified ? "" : " ?");
         color: white;
-        font-size: 12px;
+        font-size: 10px;
         font-weight: 700;
         horizontal-alignment: center;
         vertical-alignment: center;
     }
 }
 
-export component MainWindow inherits Window {
-    title: "OpeniWizard";
-    preferred-width: 820px;
-    preferred-height: 640px;
-    min-width: 560px;
-    min-height: 420px;
-    background: #16161c;
+component SideButton inherits Rectangle {
+    in property <string> text;
+    in property <bool> primary: false;
+    in property <bool> danger: false;
+    callback clicked();
+    height: 38px;
+    border-radius: 8px;
+    background: ta.pressed ? #0b0b10 : ta.has-hover ? (primary ? #2f8fc0 : #2c2c3a) : (primary ? #2a7fae : #22222e);
+    border-width: 1px;
+    border-color: danger ? #7a2a2a : primary ? #60cdff : #34344a;
+    Text {
+        text: root.text;
+        color: white;
+        font-size: 13px;
+        font-weight: primary ? 700 : 500;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    ta := TouchArea { clicked => { root.clicked(); } }
+}
 
-    in property <string> tab-title: "Браузери";
-    in property <[AppItem]> apps;
-    callback open-official(string);
+component Tile inherits Rectangle {
+    in property <AppItem> app;
+    callback toggle();
+    border-radius: 10px;
+    background: app.selected ? #1d3342 : ta.has-hover ? #2a2a38 : #22222e;
+    border-width: 1px;
+    border-color: app.selected ? #60cdff : #34344a;
+
+    // letter avatar (no third-party logos are bundled)
+    Rectangle {
+        x: 10px;
+        y: (parent.height - self.height) / 2;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: app.openness == "foss" ? #25774b : app.openness == "oss" ? #8a6a14 : #7a3a3a;
+        Text { text: app.initial; color: white; font-size: 20px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; overflow: clip; }
+    }
 
     VerticalLayout {
-        padding: 16px;
+        x: 60px;
+        y: 8px;
+        width: parent.width - 60px - 36px;
+        height: parent.height - 16px;
+        spacing: 3px;
+        Text { text: app.name; color: white; font-size: 14px; font-weight: 600; overflow: elide; }
+        Text { text: app.license + " · " + app.engine; color: #a8a8b8; font-size: 11px; overflow: elide; }
+        Badge { kind: app.openness; verified: app.verified; }
+    }
+
+    // check box
+    Rectangle {
+        x: parent.width - 28px;
+        y: 8px;
+        width: 18px;
+        height: 18px;
+        border-radius: 5px;
+        background: app.selected ? #60cdff : transparent;
+        border-width: 1.5px;
+        border-color: app.selected ? #60cdff : #6a6a80;
+        Text { visible: app.selected; text: "✓"; color: #0b0b10; font-size: 13px; font-weight: 800; horizontal-alignment: center; vertical-alignment: center; }
+    }
+
+    ta := TouchArea { clicked => { root.toggle(); } }
+}
+
+component SectionView inherits VerticalLayout {
+    in property <Section> section;
+    in property <length> avail;
+    callback toggle(int);
+
+    property <int> cols: avail < 640px ? 1 : avail < 960px ? 2 : 3;
+    property <length> gap: 10px;
+    property <length> tile-w: (avail - (cols - 1) * gap) / cols;
+    property <length> tile-h: 66px;
+    property <int> rows: Math.ceil(section.apps.length / cols);
+
+    spacing: 10px;
+
+    Rectangle {
+        height: 30px;
+        border-radius: 15px;
+        background: #1b3a4d;
+        border-width: 1px;
+        border-color: #3a7fa6;
+        Text {
+            text: section.title;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+    }
+
+    Rectangle {
+        height: rows * (tile-h + gap) - gap;
+        for app[i] in section.apps: Tile {
+            x: Math.mod(i, cols) * (tile-w + gap);
+            y: Math.floor(i / cols) * (tile-h + gap);
+            width: tile-w;
+            height: tile-h;
+            app: app;
+            toggle => { root.toggle(i); }
+        }
+    }
+}
+
+export component MainWindow inherits Window {
+    title: "OpeniWizard";
+    preferred-width: 1040px;
+    preferred-height: 680px;
+    min-width: 640px;
+    min-height: 420px;
+    background: #14141a;
+
+    in property <[Section]> sections;
+    in property <string> status;
+    callback toggle(int, int);
+    callback install();
+    callback select-all();
+    callback select-foss();
+    callback deselect-all();
+    callback about();
+    callback quit();
+
+    HorizontalLayout {
+        padding: 12px;
         spacing: 12px;
 
-        HorizontalLayout {
-            spacing: 10px;
-            Text { text: "OpeniWizard"; color: white; font-size: 22px; font-weight: 700; vertical-alignment: center; }
-            Rectangle { horizontal-stretch: 1; }
-            Rectangle {
-                height: 30px;
-                width: 120px;
-                border-radius: 15px;
-                background: #2b2b36;
-                Text { text: tab-title; color: white; font-size: 14px; horizontal-alignment: center; vertical-alignment: center; }
+        // left panel, WPI-style
+        Rectangle {
+            width: 190px;
+            border-radius: 12px;
+            background: #1a1a23;
+            border-width: 1px;
+            border-color: #2c2c3c;
+            VerticalLayout {
+                padding: 12px;
+                spacing: 8px;
+                Text { text: "OpeniWizard"; color: white; font-size: 18px; font-weight: 700; horizontal-alignment: center; }
+                Text { text: "Тільки офіційні сервери"; color: #a8a8b8; font-size: 10px; horizontal-alignment: center; }
+                Rectangle { height: 6px; }
+                SideButton { text: "Встановити вибране"; primary: true; clicked => { root.install(); } }
+                SideButton { text: "Вибрати всі"; clicked => { root.select-all(); } }
+                SideButton { text: "Вибрати всі FOSS"; clicked => { root.select-foss(); } }
+                SideButton { text: "Зняти виділення"; clicked => { root.deselect-all(); } }
+                Rectangle { vertical-stretch: 1; }
+                SideButton { text: "Про програму"; clicked => { root.about(); } }
+                SideButton { text: "Вихід"; danger: true; clicked => { root.quit(); } }
             }
         }
 
-        Text {
-            text: "Програми завантажуються лише з офіційних сайтів. \"?\" біля позначки означає, що ліцензію ще не звірено з проєктом.";
-            color: #a8a8b8;
-            font-size: 12px;
-            wrap: word-wrap;
-        }
-
-        ScrollView {
-            vertical-stretch: 1;
+        // main list
+        Rectangle {
+            horizontal-stretch: 1;
+            border-radius: 12px;
+            background: #1a1a23;
+            border-width: 1px;
+            border-color: #2c2c3c;
             VerticalLayout {
+                padding: 12px;
                 spacing: 8px;
-                for app in apps: Rectangle {
-                    background: #22222b;
-                    border-radius: 10px;
-                    height: 74px;
-                    HorizontalLayout {
-                        padding: 12px;
-                        spacing: 12px;
-                        VerticalLayout {
-                            horizontal-stretch: 1;
-                            spacing: 4px;
-                            HorizontalLayout {
-                                spacing: 8px;
-                                Text { text: app.name; color: white; font-size: 16px; font-weight: 600; vertical-alignment: center; }
-                                Badge { kind: app.openness; verified: app.verified; }
-                                Rectangle { horizontal-stretch: 1; }
-                            }
-                            Text {
-                                text: app.license + " · " + app.engine + (app.note != "" ? " · " + app.note : "");
-                                color: #a8a8b8;
-                                font-size: 12px;
-                                overflow: elide;
-                            }
-                        }
-                        Button {
-                            text: "Офіційна сторінка";
-                            clicked => { root.open-official(app.id); }
+                ScrollView {
+                    vertical-stretch: 1;
+                    VerticalLayout {
+                        spacing: 18px;
+                        padding-right: 10px;
+                        for section[si] in sections: SectionView {
+                            section: section;
+                            avail: root.width - 190px - 12px * 3 - 24px - 10px - 14px;
+                            toggle(ai) => { root.toggle(si, ai); }
                         }
                     }
+                }
+                Text {
+                    text: status;
+                    color: #a8a8b8;
+                    font-size: 12px;
+                    wrap: word-wrap;
                 }
             }
         }
