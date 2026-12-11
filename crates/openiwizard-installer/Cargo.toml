@@ -1,0 +1,10 @@
+[package]
+name = "openiwizard-installer"
+version = "0.1.0"
+edition = "2021"
+description = "Safe direct download, signature check and silent install for OpeniWizard"
+
+[dependencies]
+ureq = { version = "2", default-features = false, features = ["tls"] }
+sha2 = "0.10"
+url = "2"

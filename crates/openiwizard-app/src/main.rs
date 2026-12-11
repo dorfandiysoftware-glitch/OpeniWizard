@@ -1,6 +1,8 @@
 use openiwizard_catalog::{App, Category, Openness};
 use slint::{Model, ModelRc, SharedString, VecModel};
+use openiwizard_installer as inst;
 use std::rc::Rc;
+use std::sync::Arc;
 
 slint::include_modules!();
 
@@ -20,6 +22,8 @@ fn to_item(a: &App) -> AppItem {
         verified: a.openness_verified,
         engine: SharedString::from(a.engine.as_str()),
         note: SharedString::from(a.notes.as_str()),
+        icon: slint::Image::default(),
+        has_icon: false,
         selected: false,
     }
 }
@@ -44,6 +48,51 @@ impl State {
     }
 }
 
+fn fetch_icon(app: &App) -> Option<(Vec<u8>, u32, u32)> {
+    let url = app.icon_url()?;
+    let hosts = app.official_hosts.clone();
+    let mut buf = Vec::new();
+    let policy = inst::Policy { allowed_hosts: &hosts, allow_http: false, max_bytes: 1 << 20 };
+    inst::download_to(&url, &mut buf, &policy, &mut |_, _| {}).ok()?;
+    let img = image::load_from_memory(&buf).ok()?.to_rgba8();
+    let (w, h) = img.dimensions();
+    Some((img.into_raw(), w, h))
+}
+
+fn install_one(app: &App, say: &dyn Fn(String)) -> Result<(), inst::Error> {
+    let Some(i) = &app.installer else {
+        let _ = open::that(&app.download_page);
+        say(format!("{}: прямого інсталятора ще немає, відкрито офіційну сторінку", app.name));
+        return Ok(());
+    };
+    let hosts = app.download_hosts();
+    let ext = if i.kind == openiwizard_catalog::InstallerKind::Msi { "msi" } else { "exe" };
+    let dir = std::env::temp_dir().join("openiwizard");
+    std::fs::create_dir_all(&dir)?;
+    let path = dir.join(format!("{}.{}", app.id, ext));
+    let mut f = std::fs::File::create(&path)?;
+    let policy = inst::Policy { allowed_hosts: &hosts, allow_http: false, max_bytes: 600 << 20 };
+    let name = app.name.clone();
+    let mut last = 0u64;
+    let d = inst::download_to(&i.url, &mut f, &policy, &mut |n, total| {
+        if n - last > 512 * 1024 {
+            last = n;
+            let pct = total.map(|t| format!(" {}%", n * 100 / t.max(1))).unwrap_or_default();
+            say(format!("{name}: завантаження{pct}"));
+        }
+    });
+    drop(f);
+    let res = d.and_then(|d| {
+        say(format!("{name}: перевірка підпису"));
+        inst::check_signature(&path, &i.publisher)?;
+        say(format!("{name}: встановлення (sha256 {}…)", &d.sha256[..12]));
+        let kind = if ext == "msi" { inst::Kind::Msi } else { inst::Kind::Exe };
+        inst::run_installer(kind, &path, &i.silent_args)
+    });
+    let _ = std::fs::remove_file(&path);
+    res
+}
+
 fn main() -> Result<(), slint::PlatformError> {
     let category = Category::parse(BROWSERS).expect("embedded browsers.json is valid JSON");
     let errors = category.validate();
@@ -56,6 +105,28 @@ fn main() -> Result<(), slint::PlatformError> {
         apps: ModelRc::from(models[0].clone()),
     }];
     window.set_sections(ModelRc::from(Rc::new(VecModel::from(sections))));
+    // icons: fetched in the background from each program's own official host
+    {
+        let w = window.as_weak();
+        let apps: Vec<App> = category.apps.clone();
+        std::thread::spawn(move || {
+            for (i, app) in apps.into_iter().enumerate() {
+                if let Some((raw, wd, ht)) = fetch_icon(&app) {
+                    let _ = w.upgrade_in_event_loop(move |win| {
+                        let buf = slint::SharedPixelBuffer::<slint::Rgba8Pixel>::clone_from_slice(&raw, wd, ht);
+                        let sections = win.get_sections();
+                        if let Some(sec) = sections.row_data(0) {
+                            if let Some(mut it) = sec.apps.row_data(i) {
+                                it.icon = slint::Image::from_rgba8(buf);
+                                it.has_icon = true;
+                                sec.apps.set_row_data(i, it);
+                            }
+                        }
+                    });
+                }
+            }
+        });
+    }
     let state = Rc::new(State { categories: vec![category], models });
 
     let refresh = {
@@ -67,7 +138,7 @@ fn main() -> Result<(), slint::PlatformError> {
                 w.set_status(SharedString::from(if n == 0 {
                     "Нічого не вибрано.".to_string()
                 } else {
-                    format!("Вибрано: {n}. Поки що «Встановити вибране» відкриває офіційні сторінки завантаження; тихе встановлення з перевіркою хеша буде наступним кроком.")
+                    format!("Вибрано: {n}. «Встановити вибране» завантажує напряму з офіційних серверів і перевіряє підпис видавця.")
                 }));
             }
         }
@@ -106,22 +177,31 @@ fn main() -> Result<(), slint::PlatformError> {
         let s = state.clone();
         let w = window.as_weak();
         window.on_install(move || {
-            let mut opened = 0;
+            let mut todo: Vec<App> = Vec::new();
             for (cat, m) in s.categories.iter().zip(&s.models) {
                 for (app, item) in cat.apps.iter().zip(m.iter()) {
-                    if item.selected {
-                        let _ = open::that(&app.download_page);
-                        opened += 1;
-                    }
+                    if item.selected { todo.push(app.clone()); }
                 }
             }
-            if let Some(w) = w.upgrade() {
-                w.set_status(SharedString::from(if opened == 0 {
-                    "Спочатку виберіть програми.".to_string()
-                } else {
-                    format!("Відкрито офіційних сторінок: {opened}.")
-                }));
+            if todo.is_empty() {
+                if let Some(w) = w.upgrade() { w.set_status(SharedString::from("Спочатку виберіть програми.")); }
+                return;
             }
+            let w2 = w.clone();
+            std::thread::spawn(move || {
+                let say: Arc<dyn Fn(String) + Send + Sync> = {
+                    let w = w2.clone();
+                    Arc::new(move |t: String| { let _ = w.upgrade_in_event_loop(move |win| win.set_status(SharedString::from(t))); })
+                };
+                let mut report = Vec::new();
+                for app in &todo {
+                    match install_one(app, &*say) {
+                        Ok(()) => report.push(format!("{} ✓", app.name)),
+                        Err(e) => report.push(format!("{} ✗ ({e})", app.name)),
+                    }
+                }
+                say(report.join("; "));
+            });
         });
     }
     {

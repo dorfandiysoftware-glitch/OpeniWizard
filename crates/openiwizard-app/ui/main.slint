@@ -4,6 +4,8 @@ export struct AppItem {
     id: string,
     name: string,
     initial: string,
+    icon: image,
+    has-icon: bool,
     license: string,
     openness: string,   // "foss" | "oss" | "closed"
     verified: bool,
@@ -63,7 +65,7 @@ component Tile inherits Rectangle {
     border-width: 1px;
     border-color: app.selected ? #60cdff : #34344a;
 
-    // letter avatar (no third-party logos are bundled)
+    // icon is fetched at runtime from the program's own official site; letter avatar until then
     Rectangle {
         x: 10px;
         y: (parent.height - self.height) / 2;
@@ -71,7 +73,8 @@ component Tile inherits Rectangle {
         height: 40px;
         border-radius: 10px;
         background: app.openness == "foss" ? #25774b : app.openness == "oss" ? #8a6a14 : #7a3a3a;
-        Text { text: app.initial; color: white; font-size: 20px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; overflow: clip; }
+        if app.has-icon: Image { source: app.icon; width: 28px; height: 28px; image-fit: contain; }
+        if !app.has-icon: Text { text: app.initial; color: white; font-size: 20px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; overflow: clip; }
     }
 
     VerticalLayout {

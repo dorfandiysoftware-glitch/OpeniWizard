@@ -52,7 +52,14 @@
       },
       "notes": "Закритий код (на основі Chromium).",
       "license": "Google Chrome EULA",
-      "license_source": "user"
+      "license_source": "user",
+      "installer": {
+        "url": "https://dl.google.com/dl/chrome/install/googlechromestandaloneenterprise64.msi",
+        "kind": "msi",
+        "silent_args": [],
+        "publisher": "Google LLC",
+        "redirect_hosts": []
+      }
     },
     {
       "id": "opera",
@@ -235,7 +242,18 @@
       },
       "notes": "Старі версії Windows: ESR на archive.mozilla.org.",
       "license": "MPL-2.0",
-      "license_source": "user"
+      "license_source": "user",
+      "installer": {
+        "url": "https://download.mozilla.org/?product=firefox-latest-ssl&os=win64&lang=uk",
+        "kind": "exe",
+        "silent_args": [
+          "/S"
+        ],
+        "publisher": "Mozilla Corporation",
+        "redirect_hosts": [
+          "download-installer.cdn.mozilla.net"
+        ]
+      }
     },
     {
       "id": "zen",

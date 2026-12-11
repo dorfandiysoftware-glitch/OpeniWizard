@@ -26,6 +26,28 @@ pub struct PlatformInfo {
     pub arch: Vec<String>,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum InstallerKind {
+    Exe,
+    Msi,
+}
+
+/// Direct-download description. The trust anchor is the Authenticode signature:
+/// the downloaded file must be validly signed by a subject containing `publisher`.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Installer {
+    pub url: String,
+    pub kind: InstallerKind,
+    #[serde(default)]
+    pub silent_args: Vec<String>,
+    /// Text that must appear in the signer certificate subject (case-insensitive).
+    pub publisher: String,
+    /// Extra hosts the download may be redirected through (CDNs), besides `official_hosts`.
+    #[serde(default)]
+    pub redirect_hosts: Vec<String>,
+}
+
 #[derive(Debug, Clone, Deserialize)]
 pub struct App {
     pub id: String,
@@ -46,6 +68,26 @@ pub struct App {
     pub platforms: BTreeMap<String, PlatformInfo>,
     #[serde(default)]
     pub notes: String,
+    /// Direct installer (Windows). Without it the app only links to the official page.
+    #[serde(default)]
+    pub installer: Option<Installer>,
+}
+
+impl App {
+    /// Icon location: always on one of the app's own official hosts (the homepage host).
+    pub fn icon_url(&self) -> Option<String> {
+        let u = Url::parse(&self.homepage).ok()?;
+        Some(format!("https://{}/favicon.ico", u.host_str()?))
+    }
+
+    /// Hosts a download of the installer may touch.
+    pub fn download_hosts(&self) -> Vec<String> {
+        let mut v = self.official_hosts.clone();
+        if let Some(i) = &self.installer {
+            v.extend(i.redirect_hosts.iter().cloned());
+        }
+        v
+    }
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -101,6 +143,25 @@ impl Category {
             if let Some(ev) = &app.evidence_url {
                 if Url::parse(ev).map(|u| u.scheme() != "https").unwrap_or(true) {
                     errs.push(format!("{id}: evidence_url must be an https URL"));
+                }
+            }
+            if let Some(inst) = &app.installer {
+                match Url::parse(&inst.url) {
+                    Ok(u) if u.scheme() == "https" => {
+                        let host = u.host_str().unwrap_or("");
+                        if !app.official_hosts.iter().any(|h| h == host) {
+                            errs.push(format!("{id}: installer host {host} is not in official_hosts"));
+                        }
+                    }
+                    _ => errs.push(format!("{id}: installer url must be https")),
+                }
+                if inst.publisher.trim().is_empty() {
+                    errs.push(format!("{id}: installer needs a publisher to check the signature against"));
+                }
+                for h in &inst.redirect_hosts {
+                    if h.contains('/') || h.contains(':') {
+                        errs.push(format!("{id}: redirect host {h} must be a bare host name"));
+                    }
                 }
             }
             if app.platforms.is_empty() {

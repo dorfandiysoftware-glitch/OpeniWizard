@@ -26,3 +26,12 @@ from the official server with host and hash checks comes next.
 ## Licence
 GPL-3.0 (see `LICENSE`). Catalog licences are shown as stated by the maintainer unless `license_source`
 is `evidence_url`.
+
+
+## Direct download (stage 3)
+
+`openiwizard-installer` downloads straight from the vendor's server (no browser): every redirect hop must be on the app's
+allowed host list, https only, size-capped, then the file's **Authenticode signature must be valid and name the expected
+publisher** before it is run silently. Apps without an `installer` entry in the catalog still just open their official page.
+Icons are fetched at runtime from each program's own official site (nothing third-party is bundled in the repo).
+Installer URLs/arguments in the catalog are not yet verified on a real Windows machine — Firefox and Chrome (MSI) are first.
