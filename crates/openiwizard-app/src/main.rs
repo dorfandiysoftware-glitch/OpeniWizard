@@ -48,15 +48,20 @@ impl State {
     }
 }
 
+/// Tries each icon candidate from the catalog; accepts only sharp ones (>= 64 px),
+/// so tiny favicons are never blown up and a company-wide favicon is never used by default.
 fn fetch_icon(app: &App) -> Option<(Vec<u8>, u32, u32)> {
-    let url = app.icon_url()?;
     let hosts = app.official_hosts.clone();
-    let mut buf = Vec::new();
     let policy = inst::Policy { allowed_hosts: &hosts, allow_http: false, max_bytes: 1 << 20 };
-    inst::download_to(&url, &mut buf, &policy, &mut |_, _| {}).ok()?;
-    let img = image::load_from_memory(&buf).ok()?.to_rgba8();
-    let (w, h) = img.dimensions();
-    Some((img.into_raw(), w, h))
+    for url in &app.icons {
+        let mut buf = Vec::new();
+        if inst::download_to(url, &mut buf, &policy, &mut |_, _| {}).is_err() { continue; }
+        let Ok(img) = image::load_from_memory(&buf) else { continue };
+        let img = img.to_rgba8();
+        let (w, h) = img.dimensions();
+        if w >= 64 && h >= 64 { return Some((img.into_raw(), w, h)); }
+    }
+    None
 }
 
 fn install_one(app: &App, say: &dyn Fn(String)) -> Result<(), inst::Error> {

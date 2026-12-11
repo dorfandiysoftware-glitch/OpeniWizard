@@ -71,15 +71,12 @@ pub struct App {
     /// Direct installer (Windows). Without it the app only links to the official page.
     #[serde(default)]
     pub installer: Option<Installer>,
+    /// Icon candidates, tried in order; each must be https on one of `official_hosts`.
+    #[serde(default)]
+    pub icons: Vec<String>,
 }
 
 impl App {
-    /// Icon location: always on one of the app's own official hosts (the homepage host).
-    pub fn icon_url(&self) -> Option<String> {
-        let u = Url::parse(&self.homepage).ok()?;
-        Some(format!("https://{}/favicon.ico", u.host_str()?))
-    }
-
     /// Hosts a download of the installer may touch.
     pub fn download_hosts(&self) -> Vec<String> {
         let mut v = self.official_hosts.clone();
@@ -143,6 +140,12 @@ impl Category {
             if let Some(ev) = &app.evidence_url {
                 if Url::parse(ev).map(|u| u.scheme() != "https").unwrap_or(true) {
                     errs.push(format!("{id}: evidence_url must be an https URL"));
+                }
+            }
+            for ic in &app.icons {
+                match Url::parse(ic) {
+                    Ok(u) if u.scheme() == "https" && app.official_hosts.iter().any(|h| Some(h.as_str()) == u.host_str()) => {}
+                    _ => errs.push(format!("{id}: icon {ic} must be https on one of official_hosts")),
                 }
             }
             if let Some(inst) = &app.installer {

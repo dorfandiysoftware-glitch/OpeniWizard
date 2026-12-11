@@ -26,7 +26,8 @@
       },
       "notes": "Закритий код (на основі Chromium).",
       "license": "Microsoft EULA",
-      "license_source": "user"
+      "license_source": "user",
+      "icons": []
     },
     {
       "id": "chrome",
@@ -59,7 +60,11 @@
         "silent_args": [],
         "publisher": "Google LLC",
         "redirect_hosts": []
-      }
+      },
+      "icons": [
+        "https://www.google.com/chrome/static/images/favicons/apple-touch-icon.png",
+        "https://www.google.com/chrome/static/images/favicons/favicon-96x96.png"
+      ]
     },
     {
       "id": "opera",
@@ -86,7 +91,11 @@
       },
       "notes": "Закритий код.",
       "license": "Proprietary",
-      "license_source": "user"
+      "license_source": "user",
+      "icons": [
+        "https://www.opera.com/apple-touch-icon.png",
+        "https://www.opera.com/favicon-196x196.png"
+      ]
     },
     {
       "id": "opera-gx",
@@ -112,7 +121,10 @@
       },
       "notes": "Закритий код.",
       "license": "Opera GX EULA",
-      "license_source": "user"
+      "license_source": "user",
+      "icons": [
+        "https://www.opera.com/apple-touch-icon.png"
+      ]
     },
     {
       "id": "chromium",
@@ -137,7 +149,10 @@
       },
       "notes": "Офіційні збірки — лише снапшоти; стабільного інсталятора немає. Потрібне окреме рішення.",
       "license": "BSD",
-      "license_source": "user"
+      "license_source": "user",
+      "icons": [
+        "https://www.chromium.org/_assets/icon-chromium-96.png"
+      ]
     },
     {
       "id": "ungoogled-chromium",
@@ -162,7 +177,8 @@
       },
       "notes": "Двійкові файли надають учасники проєкту, а не сам проєкт. Це треба показувати.",
       "license": "BSD-3-Clause",
-      "license_source": "user"
+      "license_source": "user",
+      "icons": []
     },
     {
       "id": "brave",
@@ -188,7 +204,11 @@
       },
       "notes": "Код відкритий.",
       "license": "MPL-2.0",
-      "license_source": "user"
+      "license_source": "user",
+      "icons": [
+        "https://brave.com/static-assets/images/brave-favicon.png",
+        "https://brave.com/favicon.ico"
+      ]
     },
     {
       "id": "helium",
@@ -213,7 +233,8 @@
       },
       "notes": "Створено на основі ungoogled-chromium.",
       "license": "GPL-3.0",
-      "license_source": "evidence_url"
+      "license_source": "evidence_url",
+      "icons": []
     },
     {
       "id": "firefox",
@@ -253,7 +274,10 @@
         "redirect_hosts": [
           "download-installer.cdn.mozilla.net"
         ]
-      }
+      },
+      "icons": [
+        "https://www.mozilla.org/media/img/favicons/firefox/browser/favicon-196x196.png"
+      ]
     },
     {
       "id": "zen",
@@ -278,7 +302,11 @@
       },
       "notes": "",
       "license": "MPL-2.0",
-      "license_source": "user"
+      "license_source": "user",
+      "icons": [
+        "https://zen-browser.app/apple-touch-icon.png",
+        "https://zen-browser.app/favicon.png"
+      ]
     },
     {
       "id": "librewolf",
@@ -303,7 +331,11 @@
       },
       "notes": "",
       "license": "MPL-2.0",
-      "license_source": "user"
+      "license_source": "user",
+      "icons": [
+        "https://librewolf.net/apple-touch-icon.png",
+        "https://librewolf.net/favicon.png"
+      ]
     },
     {
       "id": "tor",
@@ -328,7 +360,10 @@
       },
       "notes": "",
       "license": "BSD, with MPL-2.0 components",
-      "license_source": "user"
+      "license_source": "user",
+      "icons": [
+        "https://www.torproject.org/static/images/favicon/apple-touch-icon.png"
+      ]
     }
   ]
 }
