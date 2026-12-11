@@ -56,3 +56,23 @@ fn licenses_match_what_the_maintainer_stated() {
     let verified: Vec<_> = c.apps.iter().filter(|a| a.openness_verified).map(|a| a.id.as_str()).collect();
     assert_eq!(verified, ["helium"]);
 }
+
+#[test]
+fn all_catalog_files_are_valid_and_ids_unique() {
+    let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../../catalog");
+    let mut seen = std::collections::BTreeSet::new();
+    let mut n = 0;
+    for e in std::fs::read_dir(dir).unwrap() {
+        let p = e.unwrap().path();
+        if p.extension().map(|x| x == "json").unwrap_or(false) {
+            let c = Category::parse(&std::fs::read_to_string(&p).unwrap()).unwrap();
+            let errs = c.validate();
+            assert!(errs.is_empty(), "{}: {errs:#?}", p.display());
+            for a in &c.apps {
+                assert!(seen.insert(a.id.clone()), "duplicate id across files: {}", a.id);
+            }
+            n += 1;
+        }
+    }
+    assert!(n >= 10, "expected all category files, found {n}");
+}

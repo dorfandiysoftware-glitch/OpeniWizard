@@ -1,0 +1,67 @@
+{
+  "category": "graphics",
+  "title": "Графічні редактори",
+  "apps": [
+    {
+      "id": "acdsee",
+      "name": "ACDSee PhotoStudio",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.acdsee.com/",
+      "download_page": "https://www.acdsee.com/",
+      "official_hosts": [
+        "www.acdsee.com",
+        "acdsee.com"
+      ]
+    },
+    {
+      "id": "faststone-image-viewer",
+      "name": "FastStone Image Viewer",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.faststone.org/",
+      "download_page": "https://www.faststone.org/",
+      "official_hosts": [
+        "www.faststone.org",
+        "faststone.org"
+      ]
+    },
+    {
+      "id": "paint-net",
+      "name": "Paint.NET",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.getpaint.net/",
+      "download_page": "https://www.getpaint.net/",
+      "official_hosts": [
+        "www.getpaint.net",
+        "getpaint.net"
+      ]
+    },
+    {
+      "id": "stdu-viewer",
+      "name": "STDUviewer",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.stduviewer.com/",
+      "download_page": "https://www.stduviewer.com/",
+      "official_hosts": [
+        "www.stduviewer.com",
+        "stduviewer.com"
+      ],
+      "abandoned": true
+    },
+    {
+      "id": "xnview",
+      "name": "XnView",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.xnview.com/",
+      "download_page": "https://www.xnview.com/",
+      "official_hosts": [
+        "www.xnview.com",
+        "xnview.com"
+      ]
+    }
+  ]
+}

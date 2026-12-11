@@ -28,10 +28,10 @@
       "license": "Microsoft EULA",
       "license_source": "user",
       "icons": [
-        "https://edgestatic.azureedge.net/shared/cms/lrs1c69a1j/section-images/2c3f3c46bd764335beec466a0acfde0e-png-w639.avif"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Microsoft_Edge_logo_(2019).svg/960px-Microsoft_Edge_logo_(2019).svg.png"
       ],
       "icon_hosts": [
-        "edgestatic.azureedge.net"
+        "thumb.wikimedia.org"
       ]
     },
     {
@@ -98,10 +98,11 @@
       "license": "Proprietary",
       "license_source": "user",
       "icons": [
-        "https://www.opera.com/apple-touch-icon.png",
-        "https://www.opera.com/favicon.ico"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Opera_2026_icon.svg/960px-Opera_2026_icon.svg.png"
       ],
-      "icon_hosts": []
+      "icon_hosts": [
+        "thumb.wikimedia.org"
+      ]
     },
     {
       "id": "opera-gx",

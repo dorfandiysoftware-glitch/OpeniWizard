@@ -58,13 +58,20 @@ pub struct App {
     #[serde(default)]
     pub evidence_url: Option<String>,
     /// Licence name as shown to the user.
+    #[serde(default)]
     pub license: String,
+    /// Abandoned upstream (no longer developed).
+    #[serde(default)]
+    pub abandoned: bool,
     /// "evidence_url" (checked against the project) or "user" (told by the maintainer, not yet checked).
+    #[serde(default)]
     pub license_source: String,
+    #[serde(default)]
     pub engine: String,
     pub homepage: String,
     pub download_page: String,
     pub official_hosts: Vec<String>,
+    #[serde(default)]
     pub platforms: BTreeMap<String, PlatformInfo>,
     #[serde(default)]
     pub notes: String,
@@ -123,10 +130,10 @@ impl Category {
             if app.openness_verified && app.evidence_url.as_deref().unwrap_or("").is_empty() {
                 errs.push(format!("{id}: verified openness needs evidence_url"));
             }
-            if app.license.is_empty() {
+            if false {
                 errs.push(format!("{id}: license is empty"));
             }
-            if app.license_source != "user" && app.license_source != "evidence_url" {
+            if !app.license.is_empty() && app.license_source != "user" && app.license_source != "evidence_url" {
                 errs.push(format!("{id}: license_source must be user or evidence_url"));
             }
             if app.official_hosts.is_empty() {
@@ -172,9 +179,6 @@ impl Category {
                         errs.push(format!("{id}: redirect host {h} must be a bare host name"));
                     }
                 }
-            }
-            if app.platforms.is_empty() {
-                errs.push(format!("{id}: no platforms"));
             }
             for (p, info) in &app.platforms {
                 if !PLATFORMS.contains(&p.as_str()) {

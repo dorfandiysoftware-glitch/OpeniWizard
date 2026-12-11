@@ -1,0 +1,76 @@
+{
+  "category": "players",
+  "title": "Плеєри",
+  "apps": [
+    {
+      "id": "aimp",
+      "name": "AIMP",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.aimp.ru/",
+      "download_page": "https://www.aimp.ru/",
+      "official_hosts": [
+        "www.aimp.ru",
+        "aimp.ru"
+      ]
+    },
+    {
+      "id": "potplayer",
+      "name": "Daum PotPlayer",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://potplayer.daum.net/",
+      "download_page": "https://potplayer.daum.net/",
+      "official_hosts": [
+        "potplayer.daum.net"
+      ]
+    },
+    {
+      "id": "foobar2000",
+      "name": "Foobar2000",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.foobar2000.org/",
+      "download_page": "https://www.foobar2000.org/",
+      "official_hosts": [
+        "www.foobar2000.org",
+        "foobar2000.org"
+      ]
+    },
+    {
+      "id": "gom-player",
+      "name": "GOM Player",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.gomlab.com/",
+      "download_page": "https://www.gomlab.com/",
+      "official_hosts": [
+        "www.gomlab.com",
+        "gomlab.com"
+      ]
+    },
+    {
+      "id": "mpc-hc",
+      "name": "MPC-HC",
+      "openness": "foss",
+      "openness_verified": false,
+      "homepage": "https://github.com/clsid2/mpc-hc",
+      "download_page": "https://github.com/clsid2/mpc-hc",
+      "official_hosts": [
+        "github.com"
+      ]
+    },
+    {
+      "id": "vlc",
+      "name": "VLC",
+      "openness": "foss",
+      "openness_verified": false,
+      "homepage": "https://www.videolan.org/vlc/",
+      "download_page": "https://www.videolan.org/vlc/",
+      "official_hosts": [
+        "www.videolan.org",
+        "videolan.org"
+      ]
+    }
+  ]
+}

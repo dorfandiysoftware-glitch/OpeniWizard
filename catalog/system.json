@@ -1,0 +1,199 @@
+{
+  "category": "system",
+  "title": "Системні утиліти",
+  "apps": [
+    {
+      "id": "aida64",
+      "name": "AIDA64 Extreme",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.aida64.com/",
+      "download_page": "https://www.aida64.com/",
+      "official_hosts": [
+        "www.aida64.com",
+        "aida64.com"
+      ]
+    },
+    {
+      "id": "ashampoo-uninstaller",
+      "name": "Ashampoo Uninstaller",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.ashampoo.com/",
+      "download_page": "https://www.ashampoo.com/",
+      "official_hosts": [
+        "www.ashampoo.com",
+        "ashampoo.com"
+      ]
+    },
+    {
+      "id": "auslogics-driver-updater",
+      "name": "Auslogics Driver Updater",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.auslogics.com/en/software/driver-updater/",
+      "download_page": "https://www.auslogics.com/en/software/driver-updater/",
+      "official_hosts": [
+        "www.auslogics.com",
+        "auslogics.com"
+      ]
+    },
+    {
+      "id": "ccleaner",
+      "name": "CCleaner",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.ccleaner.com/ccleaner",
+      "download_page": "https://www.ccleaner.com/ccleaner",
+      "official_hosts": [
+        "www.ccleaner.com",
+        "ccleaner.com"
+      ]
+    },
+    {
+      "id": "defraggler",
+      "name": "Defraggler",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.ccleaner.com/defraggler",
+      "download_page": "https://www.ccleaner.com/defraggler",
+      "official_hosts": [
+        "www.ccleaner.com",
+        "ccleaner.com"
+      ],
+      "abandoned": true
+    },
+    {
+      "id": "directx",
+      "name": "DirectX",
+      "openness": "oss",
+      "openness_verified": false,
+      "homepage": "https://www.microsoft.com/download/details.aspx?id=35",
+      "download_page": "https://www.microsoft.com/download/details.aspx?id=35",
+      "official_hosts": [
+        "www.microsoft.com",
+        "microsoft.com"
+      ],
+      "notes": "Частково відкритий код (за даними розробника каталогу)."
+    },
+    {
+      "id": "hard-disk-sentinel",
+      "name": "Hard Disk Sentinel",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.hdsentinel.com/",
+      "download_page": "https://www.hdsentinel.com/",
+      "official_hosts": [
+        "www.hdsentinel.com",
+        "hdsentinel.com"
+      ]
+    },
+    {
+      "id": "hashtab",
+      "name": "HashTab",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://implbits.com/products/hashtab/",
+      "download_page": "https://implbits.com/products/hashtab/",
+      "official_hosts": [
+        "implbits.com"
+      ],
+      "abandoned": true
+    },
+    {
+      "id": "iobit-driver-booster",
+      "name": "IObit Driver Booster",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.iobit.com/en/driver-booster.php",
+      "download_page": "https://www.iobit.com/en/driver-booster.php",
+      "official_hosts": [
+        "www.iobit.com",
+        "iobit.com"
+      ]
+    },
+    {
+      "id": "k-lite-codec-pack",
+      "name": "K-Lite Codec Pack Full",
+      "openness": "oss",
+      "openness_verified": false,
+      "homepage": "https://codecguide.com/",
+      "download_page": "https://codecguide.com/",
+      "official_hosts": [
+        "codecguide.com"
+      ],
+      "notes": "Частково відкритий код (за даними розробника каталогу)."
+    },
+    {
+      "id": "dotnet",
+      "name": ".NET",
+      "openness": "foss",
+      "openness_verified": false,
+      "homepage": "https://dotnet.microsoft.com/download",
+      "download_page": "https://dotnet.microsoft.com/download",
+      "official_hosts": [
+        "dotnet.microsoft.com"
+      ]
+    },
+    {
+      "id": "vcpp-redist",
+      "name": "Microsoft Visual C++",
+      "openness": "oss",
+      "openness_verified": false,
+      "homepage": "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist",
+      "download_page": "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist",
+      "official_hosts": [
+        "learn.microsoft.com"
+      ],
+      "notes": "Частково відкритий код (за даними розробника каталогу)."
+    },
+    {
+      "id": "recuva",
+      "name": "Recuva",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.ccleaner.com/recuva",
+      "download_page": "https://www.ccleaner.com/recuva",
+      "official_hosts": [
+        "www.ccleaner.com",
+        "ccleaner.com"
+      ]
+    },
+    {
+      "id": "revo-uninstaller",
+      "name": "Revo Uninstaller",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.revouninstaller.com/",
+      "download_page": "https://www.revouninstaller.com/",
+      "official_hosts": [
+        "www.revouninstaller.com",
+        "revouninstaller.com"
+      ]
+    },
+    {
+      "id": "unlocker",
+      "name": "Unlocker",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.emptyloop.com/unlocker/",
+      "download_page": "https://www.emptyloop.com/unlocker/",
+      "official_hosts": [
+        "www.emptyloop.com",
+        "emptyloop.com"
+      ],
+      "abandoned": true
+    },
+    {
+      "id": "usb-safely-remove",
+      "name": "USB Safely Remove",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://safelyremove.com/",
+      "download_page": "https://safelyremove.com/",
+      "official_hosts": [
+        "safelyremove.com"
+      ]
+    }
+  ]
+}

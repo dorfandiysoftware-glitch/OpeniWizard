@@ -1,0 +1,125 @@
+{
+  "category": "office",
+  "title": "Офісні програми",
+  "apps": [
+    {
+      "id": "abbyy-finereader",
+      "name": "ABBYY FineReader",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.abbyy.com/",
+      "download_page": "https://www.abbyy.com/",
+      "official_hosts": [
+        "www.abbyy.com",
+        "abbyy.com"
+      ]
+    },
+    {
+      "id": "adobe-acrobat-reader",
+      "name": "Adobe Acrobat Reader",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://get.adobe.com/reader/",
+      "download_page": "https://get.adobe.com/reader/",
+      "official_hosts": [
+        "get.adobe.com"
+      ]
+    },
+    {
+      "id": "foxit-reader",
+      "name": "Foxit Reader",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.foxit.com/",
+      "download_page": "https://www.foxit.com/",
+      "official_hosts": [
+        "www.foxit.com",
+        "foxit.com"
+      ]
+    },
+    {
+      "id": "libreoffice",
+      "name": "LibreOffice",
+      "openness": "foss",
+      "openness_verified": false,
+      "homepage": "https://www.libreoffice.org/",
+      "download_page": "https://www.libreoffice.org/",
+      "official_hosts": [
+        "www.libreoffice.org",
+        "libreoffice.org"
+      ]
+    },
+    {
+      "id": "microsoft-office",
+      "name": "Microsoft Office",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.microsoft.com/microsoft-365",
+      "download_page": "https://www.microsoft.com/microsoft-365",
+      "official_hosts": [
+        "www.microsoft.com",
+        "microsoft.com"
+      ]
+    },
+    {
+      "id": "notepad-plus-plus",
+      "name": "Notepad++",
+      "openness": "foss",
+      "openness_verified": false,
+      "homepage": "https://notepad-plus-plus.org/",
+      "download_page": "https://notepad-plus-plus.org/",
+      "official_hosts": [
+        "notepad-plus-plus.org"
+      ]
+    },
+    {
+      "id": "office-tab",
+      "name": "Office Tab Enterprise",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.extendoffice.com/",
+      "download_page": "https://www.extendoffice.com/",
+      "official_hosts": [
+        "www.extendoffice.com",
+        "extendoffice.com"
+      ],
+      "abandoned": true
+    },
+    {
+      "id": "pdf-xchange-editor",
+      "name": "PDF-XChange Editor Plus",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.pdf-xchange.com/",
+      "download_page": "https://www.pdf-xchange.com/",
+      "official_hosts": [
+        "www.pdf-xchange.com",
+        "pdf-xchange.com"
+      ]
+    },
+    {
+      "id": "promt",
+      "name": "PROMT",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.promt.com/",
+      "download_page": "https://www.promt.com/",
+      "official_hosts": [
+        "www.promt.com",
+        "promt.com"
+      ]
+    },
+    {
+      "id": "punto-switcher",
+      "name": "Punto Switcher",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://yandex.ru/soft/punto/",
+      "download_page": "https://yandex.ru/soft/punto/",
+      "official_hosts": [
+        "yandex.ru"
+      ],
+      "abandoned": true
+    }
+  ]
+}

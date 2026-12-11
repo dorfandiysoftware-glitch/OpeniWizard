@@ -1,0 +1,53 @@
+{
+  "category": "archive",
+  "title": "Архіватори",
+  "apps": [
+    {
+      "id": "7zip",
+      "name": "7-Zip",
+      "openness": "foss",
+      "openness_verified": false,
+      "homepage": "https://www.7-zip.org/",
+      "download_page": "https://www.7-zip.org/",
+      "official_hosts": [
+        "www.7-zip.org",
+        "7-zip.org"
+      ]
+    },
+    {
+      "id": "nanazip",
+      "name": "NanaZip",
+      "openness": "foss",
+      "openness_verified": false,
+      "homepage": "https://github.com/M2Team/NanaZip",
+      "download_page": "https://github.com/M2Team/NanaZip",
+      "official_hosts": [
+        "github.com"
+      ]
+    },
+    {
+      "id": "winrar",
+      "name": "WinRAR",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.win-rar.com/",
+      "download_page": "https://www.win-rar.com/",
+      "official_hosts": [
+        "www.win-rar.com",
+        "win-rar.com"
+      ]
+    },
+    {
+      "id": "winzip",
+      "name": "WinZip",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.winzip.com/",
+      "download_page": "https://www.winzip.com/",
+      "official_hosts": [
+        "www.winzip.com",
+        "winzip.com"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "category": "internet",
+  "title": "Інтернет-програми",
+  "apps": [
+    {
+      "id": "adobe-flash-player",
+      "name": "Adobe Flash Player",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.adobe.com/products/flashplayer/end-of-life.html",
+      "download_page": "https://www.adobe.com/products/flashplayer/end-of-life.html",
+      "official_hosts": [
+        "www.adobe.com",
+        "adobe.com"
+      ],
+      "abandoned": true
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://discord.com/",
+      "download_page": "https://discord.com/",
+      "official_hosts": [
+        "discord.com"
+      ]
+    },
+    {
+      "id": "download-master",
+      "name": "Download Master",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://westbyte.com/",
+      "download_page": "https://westbyte.com/",
+      "official_hosts": [
+        "westbyte.com"
+      ]
+    },
+    {
+      "id": "idm",
+      "name": "Internet Download Manager",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.internetdownloadmanager.com/",
+      "download_page": "https://www.internetdownloadmanager.com/",
+      "official_hosts": [
+        "www.internetdownloadmanager.com",
+        "internetdownloadmanager.com"
+      ]
+    },
+    {
+      "id": "java-se-runtime",
+      "name": "Java SE RE",
+      "openness": "oss",
+      "openness_verified": false,
+      "homepage": "https://www.java.com/",
+      "download_page": "https://www.java.com/",
+      "official_hosts": [
+        "www.java.com",
+        "java.com"
+      ],
+      "notes": "Частково відкритий код (за даними розробника каталогу)."
+    },
+    {
+      "id": "mozbackup",
+      "name": "MozBackup",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://mozbackup.jasnapaka.com/",
+      "download_page": "https://mozbackup.jasnapaka.com/",
+      "official_hosts": [
+        "mozbackup.jasnapaka.com"
+      ]
+    },
+    {
+      "id": "thunderbird",
+      "name": "Mozilla Thunderbird",
+      "openness": "foss",
+      "openness_verified": false,
+      "homepage": "https://www.thunderbird.net/",
+      "download_page": "https://www.thunderbird.net/",
+      "official_hosts": [
+        "www.thunderbird.net",
+        "thunderbird.net"
+      ]
+    },
+    {
+      "id": "microsoft-teams",
+      "name": "Microsoft Teams",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.microsoft.com/microsoft-teams/",
+      "download_page": "https://www.microsoft.com/microsoft-teams/",
+      "official_hosts": [
+        "www.microsoft.com",
+        "microsoft.com"
+      ]
+    },
+    {
+      "id": "the-bat",
+      "name": "The Bat!",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.ritlabs.com/en/products/thebat/",
+      "download_page": "https://www.ritlabs.com/en/products/thebat/",
+      "official_hosts": [
+        "www.ritlabs.com",
+        "ritlabs.com"
+      ]
+    },
+    {
+      "id": "qbittorrent",
+      "name": "qBittorrent",
+      "openness": "foss",
+      "openness_verified": false,
+      "homepage": "https://www.qbittorrent.org/",
+      "download_page": "https://www.qbittorrent.org/",
+      "official_hosts": [
+        "www.qbittorrent.org",
+        "qbittorrent.org"
+      ]
+    },
+    {
+      "id": "utorrent",
+      "name": "uTorrent",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.utorrent.com/",
+      "download_page": "https://www.utorrent.com/",
+      "official_hosts": [
+        "www.utorrent.com",
+        "utorrent.com"
+      ]
+    }
+  ]
+}

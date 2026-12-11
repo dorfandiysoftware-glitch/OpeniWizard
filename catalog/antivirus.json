@@ -1,0 +1,42 @@
+{
+  "category": "antivirus",
+  "title": "Антивіруси",
+  "apps": [
+    {
+      "id": "avast",
+      "name": "Avast Antivirus",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.avast.com/",
+      "download_page": "https://www.avast.com/",
+      "official_hosts": [
+        "www.avast.com",
+        "avast.com"
+      ]
+    },
+    {
+      "id": "clamav",
+      "name": "ClamAV",
+      "openness": "foss",
+      "openness_verified": false,
+      "homepage": "https://www.clamav.net/",
+      "download_page": "https://www.clamav.net/",
+      "official_hosts": [
+        "www.clamav.net",
+        "clamav.net"
+      ]
+    },
+    {
+      "id": "kaspersky",
+      "name": "Kaspersky",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.kaspersky.com/",
+      "download_page": "https://www.kaspersky.com/",
+      "official_hosts": [
+        "www.kaspersky.com",
+        "kaspersky.com"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "category": "cd-dvd",
+  "title": "CD/DVD утиліти",
+  "apps": [
+    {
+      "id": "alcohol-120",
+      "name": "Alcohol 120%",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.alcohol-soft.com/",
+      "download_page": "https://www.alcohol-soft.com/",
+      "official_hosts": [
+        "www.alcohol-soft.com",
+        "alcohol-soft.com"
+      ]
+    },
+    {
+      "id": "ashampoo-burning-studio",
+      "name": "Ashampoo Burning Studio",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.ashampoo.com/",
+      "download_page": "https://www.ashampoo.com/",
+      "official_hosts": [
+        "www.ashampoo.com",
+        "ashampoo.com"
+      ]
+    },
+    {
+      "id": "burnaware",
+      "name": "BurnAware",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.burnaware.com/",
+      "download_page": "https://www.burnaware.com/",
+      "official_hosts": [
+        "www.burnaware.com",
+        "burnaware.com"
+      ]
+    },
+    {
+      "id": "cdburnerxp",
+      "name": "CDBurnerXP",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://cdburnerxp.se/",
+      "download_page": "https://cdburnerxp.se/",
+      "official_hosts": [
+        "cdburnerxp.se"
+      ],
+      "abandoned": true
+    },
+    {
+      "id": "daemon-tools-ultra",
+      "name": "DAEMON Tools Ultra",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.daemon-tools.cc/",
+      "download_page": "https://www.daemon-tools.cc/",
+      "official_hosts": [
+        "www.daemon-tools.cc",
+        "daemon-tools.cc"
+      ]
+    },
+    {
+      "id": "nero-burning-rom",
+      "name": "Nero Burning ROM & Nero Burning Express",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.nero.com/",
+      "download_page": "https://www.nero.com/",
+      "official_hosts": [
+        "www.nero.com",
+        "nero.com"
+      ]
+    },
+    {
+      "id": "poweriso",
+      "name": "PowerISO",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.poweriso.com/",
+      "download_page": "https://www.poweriso.com/",
+      "official_hosts": [
+        "www.poweriso.com",
+        "poweriso.com"
+      ]
+    },
+    {
+      "id": "rufus",
+      "name": "Rufus",
+      "openness": "foss",
+      "openness_verified": false,
+      "homepage": "https://rufus.ie/",
+      "download_page": "https://rufus.ie/",
+      "official_hosts": [
+        "rufus.ie"
+      ]
+    },
+    {
+      "id": "ultraiso",
+      "name": "UltraISO",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.ultraiso.com/",
+      "download_page": "https://www.ultraiso.com/",
+      "official_hosts": [
+        "www.ultraiso.com",
+        "ultraiso.com"
+      ],
+      "abandoned": true
+    },
+    {
+      "id": "virtualclonedrive",
+      "name": "VirtualClone Drive",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.elby.ch/en/products/vcd.html",
+      "download_page": "https://www.elby.ch/en/products/vcd.html",
+      "official_hosts": [
+        "www.elby.ch",
+        "elby.ch"
+      ]
+    }
+  ]
+}

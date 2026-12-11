@@ -1,0 +1,152 @@
+{
+  "category": "audio-video",
+  "title": "Аудіо та відео редактори",
+  "apps": [
+    {
+      "id": "adobe-audition",
+      "name": "Adobe Audition",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.adobe.com/products/audition.html",
+      "download_page": "https://www.adobe.com/products/audition.html",
+      "official_hosts": [
+        "www.adobe.com",
+        "adobe.com"
+      ]
+    },
+    {
+      "id": "ashampoo-music-studio",
+      "name": "Ashampoo Music Studio",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.ashampoo.com/",
+      "download_page": "https://www.ashampoo.com/",
+      "official_hosts": [
+        "www.ashampoo.com",
+        "ashampoo.com"
+      ]
+    },
+    {
+      "id": "audacity",
+      "name": "Audacity",
+      "openness": "foss",
+      "openness_verified": false,
+      "homepage": "https://www.audacityteam.org/",
+      "download_page": "https://www.audacityteam.org/",
+      "official_hosts": [
+        "www.audacityteam.org",
+        "audacityteam.org"
+      ]
+    },
+    {
+      "id": "avs-audio",
+      "name": "AVS Audio Software",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.avs4you.com/",
+      "download_page": "https://www.avs4you.com/",
+      "official_hosts": [
+        "www.avs4you.com",
+        "avs4you.com"
+      ]
+    },
+    {
+      "id": "avs-video",
+      "name": "AVS Video Software",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.avs4you.com/",
+      "download_page": "https://www.avs4you.com/",
+      "official_hosts": [
+        "www.avs4you.com",
+        "avs4you.com"
+      ]
+    },
+    {
+      "id": "capcut",
+      "name": "CapCut",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.capcut.com/",
+      "download_page": "https://www.capcut.com/",
+      "official_hosts": [
+        "www.capcut.com",
+        "capcut.com"
+      ]
+    },
+    {
+      "id": "ez-cd-audio-converter",
+      "name": "EZ CD Audio Converter",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.poikosoft.com/",
+      "download_page": "https://www.poikosoft.com/",
+      "official_hosts": [
+        "www.poikosoft.com",
+        "poikosoft.com"
+      ]
+    },
+    {
+      "id": "format-factory",
+      "name": "Format Factory",
+      "openness": "oss",
+      "openness_verified": false,
+      "homepage": "https://www.pcfreetime.com/",
+      "download_page": "https://www.pcfreetime.com/",
+      "official_hosts": [
+        "www.pcfreetime.com",
+        "pcfreetime.com"
+      ],
+      "notes": "Частково відкритий код (за даними розробника каталогу)."
+    },
+    {
+      "id": "free-studio",
+      "name": "Free Studio",
+      "openness": "oss",
+      "openness_verified": false,
+      "homepage": "https://www.dvdvideosoft.com/",
+      "download_page": "https://www.dvdvideosoft.com/",
+      "official_hosts": [
+        "www.dvdvideosoft.com",
+        "dvdvideosoft.com"
+      ],
+      "abandoned": true,
+      "notes": "Частково відкритий код (за даними розробника каталогу)."
+    },
+    {
+      "id": "vegas-pro",
+      "name": "Boris FX VEGAS Pro",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.vegascreativesoftware.com/",
+      "download_page": "https://www.vegascreativesoftware.com/",
+      "official_hosts": [
+        "www.vegascreativesoftware.com",
+        "vegascreativesoftware.com"
+      ]
+    },
+    {
+      "id": "mkvtoolnix",
+      "name": "MKVToolNix",
+      "openness": "foss",
+      "openness_verified": false,
+      "homepage": "https://mkvtoolnix.download/",
+      "download_page": "https://mkvtoolnix.download/",
+      "official_hosts": [
+        "mkvtoolnix.download"
+      ]
+    },
+    {
+      "id": "mp3tag",
+      "name": "mp3Tag",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.mp3tag.de/en/",
+      "download_page": "https://www.mp3tag.de/en/",
+      "official_hosts": [
+        "www.mp3tag.de",
+        "mp3tag.de"
+      ]
+    }
+  ]
+}

@@ -6,6 +6,7 @@ export struct AppItem {
     initial: string,
     icon: image,
     has-icon: bool,
+    abandoned: bool,
     icon-crop: bool,
     license: string,
     openness: string,   // "foss" | "oss" | "closed"
@@ -86,8 +87,18 @@ component Tile inherits Rectangle {
         height: parent.height - 16px;
         spacing: 3px;
         Text { text: app.name; color: white; font-size: 14px; font-weight: 600; overflow: elide; }
-        Text { text: app.license + " · " + app.engine; color: #a8a8b8; font-size: 11px; overflow: elide; }
-        Badge { kind: app.openness; verified: app.verified; }
+        Text { text: app.engine == "" ? app.license : app.license + " · " + app.engine; color: #a8a8b8; font-size: 11px; overflow: elide; }
+        HorizontalLayout {
+            spacing: 4px;
+            Badge { kind: app.openness; verified: app.verified; }
+            if app.abandoned: Rectangle {
+                height: 18px;
+                width: ab.preferred-width + 14px;
+                border-radius: 9px;
+                background: #4a4a55;
+                ab := Text { text: "Закинуто"; color: #d0d0d8; font-size: 10px; horizontal-alignment: center; vertical-alignment: center; }
+            }
+        }
     }
 
     // check box
