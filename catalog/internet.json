@@ -82,8 +82,20 @@
       "download_page": "https://www.thunderbird.net/",
       "official_hosts": [
         "www.thunderbird.net",
-        "thunderbird.net"
-      ]
+        "thunderbird.net",
+        "download.mozilla.org"
+      ],
+      "installer": {
+        "url": "https://download.mozilla.org/?product=thunderbird-latest-ssl&os=win64&lang=uk",
+        "kind": "exe",
+        "silent_args": [
+          "/S"
+        ],
+        "publisher": "Mozilla Corporation",
+        "redirect_hosts": [
+          "download-installer.cdn.mozilla.net"
+        ]
+      }
     },
     {
       "id": "microsoft-teams",

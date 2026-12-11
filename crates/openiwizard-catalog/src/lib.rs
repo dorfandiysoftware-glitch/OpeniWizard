@@ -46,6 +46,9 @@ pub struct Installer {
     /// Extra hosts the download may be redirected through (CDNs), besides `official_hosts`.
     #[serde(default)]
     pub redirect_hosts: Vec<String>,
+    /// Exit codes besides 0 and 3010 that mean "fine" (e.g. 1638 = a newer version is already installed).
+    #[serde(default)]
+    pub ok_codes: Vec<i32>,
 }
 
 #[derive(Debug, Clone, Deserialize)]

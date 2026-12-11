@@ -176,20 +176,38 @@ pub enum Kind {
 }
 
 /// Runs the installer silently and waits for it. 0 and 3010 (reboot needed) count as success.
-pub fn run_installer(kind: Kind, path: &Path, silent_args: &[String]) -> Result<(), Error> {
-    let status = match kind {
-        Kind::Exe => Command::new(path).args(silent_args).status()?,
+/// On Windows it is started elevated (UAC prompt) because installers usually need admin rights
+/// and a plain child process would fail with "requires elevation" (error 740).
+pub fn run_installer(kind: Kind, path: &Path, silent_args: &[String], ok_codes: &[i32]) -> Result<(), Error> {
+    let (program, args): (String, Vec<String>) = match kind {
+        Kind::Exe => (path.to_string_lossy().into_owned(), silent_args.to_vec()),
         Kind::Msi => {
-            let mut c = Command::new("msiexec");
-            c.arg("/i").arg(path).args(["/qn", "/norestart"]).args(silent_args);
-            c.status()?
+            let mut a = vec!["/i".to_string(), path.to_string_lossy().into_owned(), "/qn".into(), "/norestart".into()];
+            a.extend(silent_args.iter().cloned());
+            ("msiexec".to_string(), a)
         }
     };
-    match status.code() {
+    let code = run_elevated(&program, &args)?;
+    match code {
         Some(0) | Some(3010) => Ok(()),
+        Some(c) if ok_codes.contains(&c) => Ok(()),
         Some(c) => Err(Error::InstallerFailed(c)),
         None => Err(Error::InstallerFailed(-1)),
     }
+}
+
+#[cfg(windows)]
+fn run_elevated(program: &str, args: &[String]) -> Result<Option<i32>, Error> {
+    let q = |x: &str| format!("'{}'", x.replace('\'', "''"));
+    let arglist = if args.is_empty() { String::new() } else { format!(" -ArgumentList {}", args.iter().map(|a| q(a)).collect::<Vec<_>>().join(",")) };
+    let script = format!("$p = Start-Process -FilePath {} -Verb RunAs -Wait -PassThru{}; exit $p.ExitCode", q(program), arglist);
+    let st = Command::new("powershell").args(["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", &script]).status()?;
+    Ok(st.code())
+}
+
+#[cfg(not(windows))]
+fn run_elevated(program: &str, args: &[String]) -> Result<Option<i32>, Error> {
+    Ok(Command::new(program).args(args).status()?.code())
 }
 
 #[cfg(test)]

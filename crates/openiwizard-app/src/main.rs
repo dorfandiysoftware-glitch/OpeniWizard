@@ -133,7 +133,7 @@ fn install_one(app: &App, say: &dyn Fn(String)) -> Result<(), inst::Error> {
         inst::check_signature(&path, &i.publisher)?;
         say(format!("{name}: встановлення (sha256 {}…)", &d.sha256[..12]));
         let kind = if ext == "msi" { inst::Kind::Msi } else { inst::Kind::Exe };
-        inst::run_installer(kind, &path, &i.silent_args)
+        inst::run_installer(kind, &path, &i.silent_args, &i.ok_codes)
     });
     let _ = std::fs::remove_file(&path);
     res

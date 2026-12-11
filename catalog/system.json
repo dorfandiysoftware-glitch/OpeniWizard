@@ -59,9 +59,19 @@
       "download_page": "https://www.microsoft.com/en-US/download/details.aspx?id=35",
       "official_hosts": [
         "microsoft.com",
-        "www.microsoft.com"
+        "www.microsoft.com",
+        "download.microsoft.com"
       ],
-      "notes": "Частково відкритий код (за даними розробника каталогу)."
+      "notes": "Частково відкритий код (за даними розробника каталогу).",
+      "installer": {
+        "url": "https://download.microsoft.com/download/1/7/1/1718CCC4-6315-4D8E-9543-8E28A4E18C4C/dxwebsetup.exe",
+        "kind": "exe",
+        "silent_args": [
+          "/Q"
+        ],
+        "publisher": "Microsoft Corporation",
+        "redirect_hosts": []
+      }
     },
     {
       "id": "hard-disk-sentinel",
@@ -120,9 +130,26 @@
       "homepage": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-180",
       "download_page": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-180",
       "official_hosts": [
-        "learn.microsoft.com"
+        "learn.microsoft.com",
+        "aka.ms"
       ],
-      "notes": "Частково відкритий код (за даними розробника каталогу)."
+      "notes": "Частково відкритий код (за даними розробника каталогу).",
+      "installer": {
+        "url": "https://aka.ms/vs/17/release/vc_redist.x64.exe",
+        "kind": "exe",
+        "silent_args": [
+          "/install",
+          "/quiet",
+          "/norestart"
+        ],
+        "publisher": "Microsoft Corporation",
+        "redirect_hosts": [
+          "download.visualstudio.microsoft.com"
+        ],
+        "ok_codes": [
+          1638
+        ]
+      }
     },
     {
       "id": "recuva",
