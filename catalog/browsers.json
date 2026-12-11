@@ -27,7 +27,12 @@
       "notes": "Закритий код (на основі Chromium).",
       "license": "Microsoft EULA",
       "license_source": "user",
-      "icons": []
+      "icons": [
+        "https://edgestatic.azureedge.net/shared/cms/lrs1c69a1j/section-images/2c3f3c46bd764335beec466a0acfde0e-png-w639.avif"
+      ],
+      "icon_hosts": [
+        "edgestatic.azureedge.net"
+      ]
     },
     {
       "id": "chrome",
@@ -94,8 +99,9 @@
       "license_source": "user",
       "icons": [
         "https://www.opera.com/apple-touch-icon.png",
-        "https://www.opera.com/favicon-196x196.png"
-      ]
+        "https://www.opera.com/favicon.ico"
+      ],
+      "icon_hosts": []
     },
     {
       "id": "opera-gx",
@@ -123,8 +129,12 @@
       "license": "Opera GX EULA",
       "license_source": "user",
       "icons": [
-        "https://www.opera.com/apple-touch-icon.png"
-      ]
+        "https://cdn-production-opera-website.operacdn.com/staticfiles/assets/images/logo/gx/opera-gx__logo--white.160608602ec9.svg"
+      ],
+      "icon_hosts": [
+        "cdn-production-opera-website.operacdn.com"
+      ],
+      "icon_crop_left_square": true
     },
     {
       "id": "chromium",
@@ -178,7 +188,12 @@
       "notes": "Двійкові файли надають учасники проєкту, а не сам проєкт. Це треба показувати.",
       "license": "BSD-3-Clause",
       "license_source": "user",
-      "icons": []
+      "icons": [
+        "https://upload.wikimedia.org/wikipedia/commons/d/dd/Ungoogled-chromium_logo.webp"
+      ],
+      "icon_hosts": [
+        "upload.wikimedia.org"
+      ]
     },
     {
       "id": "brave",
@@ -206,9 +221,9 @@
       "license": "MPL-2.0",
       "license_source": "user",
       "icons": [
-        "https://brave.com/static-assets/images/brave-favicon.png",
-        "https://brave.com/favicon.ico"
-      ]
+        "https://brave.com/static-assets/images/brave-logo-sans-text.svg"
+      ],
+      "icon_hosts": []
     },
     {
       "id": "helium",
@@ -234,7 +249,13 @@
       "notes": "Створено на основі ungoogled-chromium.",
       "license": "GPL-3.0",
       "license_source": "evidence_url",
-      "icons": []
+      "icons": [
+        "https://github.com/imputnet/helium/raw/main/resources/branding/app_icon/raw.png"
+      ],
+      "icon_hosts": [
+        "github.com",
+        "raw.githubusercontent.com"
+      ]
     },
     {
       "id": "firefox",
@@ -304,8 +325,11 @@
       "license": "MPL-2.0",
       "license_source": "user",
       "icons": [
-        "https://zen-browser.app/apple-touch-icon.png",
-        "https://zen-browser.app/favicon.png"
+        "https://github.com/zen-browser/desktop/raw/dev/docs/assets/zen-dark.svg"
+      ],
+      "icon_hosts": [
+        "github.com",
+        "raw.githubusercontent.com"
       ]
     },
     {
@@ -333,9 +357,9 @@
       "license": "MPL-2.0",
       "license_source": "user",
       "icons": [
-        "https://librewolf.net/apple-touch-icon.png",
-        "https://librewolf.net/favicon.png"
-      ]
+        "https://librewolf.net/icon.svg"
+      ],
+      "icon_hosts": []
     },
     {
       "id": "tor",
@@ -362,7 +386,10 @@
       "license": "BSD, with MPL-2.0 components",
       "license_source": "user",
       "icons": [
-        "https://www.torproject.org/static/images/favicon/apple-touch-icon.png"
+        "https://download.torproject.org/images/icons/tor-browser-stable.png"
+      ],
+      "icon_hosts": [
+        "download.torproject.org"
       ]
     }
   ]

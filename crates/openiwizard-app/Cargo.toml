@@ -14,7 +14,7 @@ openiwizard-catalog = { path = "../openiwizard-catalog" }
 slint = { version = "1", default-features = false, features = ["std", "backend-winit", "renderer-software", "compat-1-2"] }
 open = "5"
 openiwizard-installer = { path = "../openiwizard-installer" }
-image = { version = "0.25", default-features = false, features = ["ico", "png"] }
+image = { version = "0.25", default-features = false, features = ["ico", "png", "webp"] }
 
 [build-dependencies]
 slint-build = "1"

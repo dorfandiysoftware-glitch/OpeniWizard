@@ -74,6 +74,12 @@ pub struct App {
     /// Icon candidates, tried in order; each must be https on one of `official_hosts`.
     #[serde(default)]
     pub icons: Vec<String>,
+    /// Extra hosts allowed for icons only (images are decoded, never executed).
+    #[serde(default)]
+    pub icon_hosts: Vec<String>,
+    /// Use only the left square of the icon (to cut a wordmark off a logo lockup).
+    #[serde(default)]
+    pub icon_crop_left_square: bool,
 }
 
 impl App {
@@ -144,8 +150,8 @@ impl Category {
             }
             for ic in &app.icons {
                 match Url::parse(ic) {
-                    Ok(u) if u.scheme() == "https" && app.official_hosts.iter().any(|h| Some(h.as_str()) == u.host_str()) => {}
-                    _ => errs.push(format!("{id}: icon {ic} must be https on one of official_hosts")),
+                    Ok(u) if u.scheme() == "https" && app.official_hosts.iter().chain(app.icon_hosts.iter()).any(|h| Some(h.as_str()) == u.host_str()) => {}
+                    _ => errs.push(format!("{id}: icon {ic} must be https on official_hosts or icon_hosts")),
                 }
             }
             if let Some(inst) = &app.installer {

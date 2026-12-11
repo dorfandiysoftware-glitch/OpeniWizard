@@ -24,6 +24,7 @@ fn to_item(a: &App) -> AppItem {
         note: SharedString::from(a.notes.as_str()),
         icon: slint::Image::default(),
         has_icon: false,
+        icon_crop: a.icon_crop_left_square,
         selected: false,
     }
 }
@@ -48,18 +49,28 @@ impl State {
     }
 }
 
-/// Tries each icon candidate from the catalog; accepts only sharp ones (>= 64 px),
-/// so tiny favicons are never blown up and a company-wide favicon is never used by default.
-fn fetch_icon(app: &App) -> Option<(Vec<u8>, u32, u32)> {
-    let hosts = app.official_hosts.clone();
-    let policy = inst::Policy { allowed_hosts: &hosts, allow_http: false, max_bytes: 1 << 20 };
+enum RawIcon {
+    Rgba(Vec<u8>, u32, u32),
+    Svg(Vec<u8>),
+}
+
+/// Tries each icon candidate from the catalog. Rasters must be >= 64 px (tiny favicons are
+/// never blown up); SVG is rendered by Slint at any size.
+fn fetch_icon(app: &App) -> Option<RawIcon> {
+    let mut hosts = app.official_hosts.clone();
+    hosts.extend(app.icon_hosts.iter().cloned());
+    let policy = inst::Policy { allowed_hosts: &hosts, allow_http: false, max_bytes: 2 << 20 };
     for url in &app.icons {
         let mut buf = Vec::new();
         if inst::download_to(url, &mut buf, &policy, &mut |_, _| {}).is_err() { continue; }
+        let head = String::from_utf8_lossy(&buf[..buf.len().min(512)]).to_lowercase();
+        if head.contains("<svg") || (head.contains("<?xml") && head.contains("svg")) {
+            return Some(RawIcon::Svg(buf));
+        }
         let Ok(img) = image::load_from_memory(&buf) else { continue };
         let img = img.to_rgba8();
         let (w, h) = img.dimensions();
-        if w >= 64 && h >= 64 { return Some((img.into_raw(), w, h)); }
+        if w >= 64 && h >= 64 { return Some(RawIcon::Rgba(img.into_raw(), w, h)); }
     }
     None
 }
@@ -116,13 +127,16 @@ fn main() -> Result<(), slint::PlatformError> {
         let apps: Vec<App> = category.apps.clone();
         std::thread::spawn(move || {
             for (i, app) in apps.into_iter().enumerate() {
-                if let Some((raw, wd, ht)) = fetch_icon(&app) {
+                if let Some(raw) = fetch_icon(&app) {
                     let _ = w.upgrade_in_event_loop(move |win| {
-                        let buf = slint::SharedPixelBuffer::<slint::Rgba8Pixel>::clone_from_slice(&raw, wd, ht);
+                        let img = match raw {
+                            RawIcon::Rgba(px, wd, ht) => slint::Image::from_rgba8(slint::SharedPixelBuffer::<slint::Rgba8Pixel>::clone_from_slice(&px, wd, ht)),
+                            RawIcon::Svg(data) => match slint::Image::load_from_svg_data(&data) { Ok(i) => i, Err(_) => return },
+                        };
                         let sections = win.get_sections();
                         if let Some(sec) = sections.row_data(0) {
                             if let Some(mut it) = sec.apps.row_data(i) {
-                                it.icon = slint::Image::from_rgba8(buf);
+                                it.icon = img;
                                 it.has_icon = true;
                                 sec.apps.set_row_data(i, it);
                             }

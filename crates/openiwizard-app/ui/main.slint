@@ -6,6 +6,7 @@ export struct AppItem {
     initial: string,
     icon: image,
     has-icon: bool,
+    icon-crop: bool,
     license: string,
     openness: string,   // "foss" | "oss" | "closed"
     verified: bool,
@@ -73,7 +74,7 @@ component Tile inherits Rectangle {
         height: 40px;
         border-radius: 10px;
         background: app.has-icon ? transparent : app.openness == "foss" ? #25774b : app.openness == "oss" ? #8a6a14 : #7a3a3a;
-        if app.has-icon: Image { source: app.icon; width: 36px; height: 36px; image-fit: contain; }
+        if app.has-icon: Image { source: app.icon; width: 36px; height: 36px; image-fit: contain; source-clip-x: 0; source-clip-y: 0; source-clip-width: app.icon-crop ? app.icon.height : 0; source-clip-height: app.icon-crop ? app.icon.height : 0; }
         if !app.has-icon: Text { text: app.initial; color: white; font-size: 20px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; overflow: clip; }
     }
 
