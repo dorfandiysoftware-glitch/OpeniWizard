@@ -8,10 +8,10 @@
       "openness": "closed",
       "openness_verified": false,
       "homepage": "https://www.aida64.com/",
-      "download_page": "https://www.aida64.com/",
+      "download_page": "https://www.aida64.com/downloads",
       "official_hosts": [
-        "www.aida64.com",
-        "aida64.com"
+        "aida64.com",
+        "www.aida64.com"
       ]
     },
     {
@@ -19,11 +19,11 @@
       "name": "Ashampoo Uninstaller",
       "openness": "closed",
       "openness_verified": false,
-      "homepage": "https://www.ashampoo.com/",
-      "download_page": "https://www.ashampoo.com/",
+      "homepage": "https://www.ashampoo.com/en-us/uninstaller",
+      "download_page": "https://www.ashampoo.com/en-us/uninstaller",
       "official_hosts": [
-        "www.ashampoo.com",
-        "ashampoo.com"
+        "ashampoo.com",
+        "www.ashampoo.com"
       ]
     },
     {
@@ -44,35 +44,22 @@
       "openness": "closed",
       "openness_verified": false,
       "homepage": "https://www.ccleaner.com/ccleaner",
-      "download_page": "https://www.ccleaner.com/ccleaner",
+      "download_page": "https://www.ccleaner.com/ccleaner/download",
       "official_hosts": [
-        "www.ccleaner.com",
-        "ccleaner.com"
+        "ccleaner.com",
+        "www.ccleaner.com"
       ]
-    },
-    {
-      "id": "defraggler",
-      "name": "Defraggler",
-      "openness": "closed",
-      "openness_verified": false,
-      "homepage": "https://www.ccleaner.com/defraggler",
-      "download_page": "https://www.ccleaner.com/defraggler",
-      "official_hosts": [
-        "www.ccleaner.com",
-        "ccleaner.com"
-      ],
-      "abandoned": true
     },
     {
       "id": "directx",
       "name": "DirectX",
       "openness": "oss",
       "openness_verified": false,
-      "homepage": "https://www.microsoft.com/download/details.aspx?id=35",
-      "download_page": "https://www.microsoft.com/download/details.aspx?id=35",
+      "homepage": "https://www.microsoft.com/en-US/download/details.aspx?id=35",
+      "download_page": "https://www.microsoft.com/en-US/download/details.aspx?id=35",
       "official_hosts": [
-        "www.microsoft.com",
-        "microsoft.com"
+        "microsoft.com",
+        "www.microsoft.com"
       ],
       "notes": "Частково відкритий код (за даними розробника каталогу)."
     },
@@ -82,23 +69,25 @@
       "openness": "closed",
       "openness_verified": false,
       "homepage": "https://www.hdsentinel.com/",
-      "download_page": "https://www.hdsentinel.com/",
+      "download_page": "https://www.hdsentinel.com/download.php",
       "official_hosts": [
-        "www.hdsentinel.com",
-        "hdsentinel.com"
+        "hdsentinel.com",
+        "www.hdsentinel.com"
       ]
     },
     {
-      "id": "hashtab",
-      "name": "HashTab",
-      "openness": "closed",
+      "id": "openhashtab",
+      "name": "OpenHashTab",
+      "openness": "foss",
       "openness_verified": false,
-      "homepage": "https://implbits.com/products/hashtab/",
-      "download_page": "https://implbits.com/products/hashtab/",
+      "homepage": "https://github.com/namazso/OpenHashTab",
+      "download_page": "https://github.com/namazso/OpenHashTab",
       "official_hosts": [
+        "github.com",
         "implbits.com"
       ],
-      "abandoned": true
+      "abandoned": false,
+      "notes": "Замінює закинутий HashTab."
     },
     {
       "id": "iobit-driver-booster",
@@ -113,24 +102,12 @@
       ]
     },
     {
-      "id": "k-lite-codec-pack",
-      "name": "K-Lite Codec Pack Full",
-      "openness": "oss",
-      "openness_verified": false,
-      "homepage": "https://codecguide.com/",
-      "download_page": "https://codecguide.com/",
-      "official_hosts": [
-        "codecguide.com"
-      ],
-      "notes": "Частково відкритий код (за даними розробника каталогу)."
-    },
-    {
       "id": "dotnet",
       "name": ".NET",
       "openness": "foss",
       "openness_verified": false,
-      "homepage": "https://dotnet.microsoft.com/download",
-      "download_page": "https://dotnet.microsoft.com/download",
+      "homepage": "https://dotnet.microsoft.com/en-us/download",
+      "download_page": "https://dotnet.microsoft.com/en-us/download",
       "official_hosts": [
         "dotnet.microsoft.com"
       ]
@@ -140,8 +117,8 @@
       "name": "Microsoft Visual C++",
       "openness": "oss",
       "openness_verified": false,
-      "homepage": "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist",
-      "download_page": "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist",
+      "homepage": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-180",
+      "download_page": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-180",
       "official_hosts": [
         "learn.microsoft.com"
       ],
@@ -176,11 +153,12 @@
       "name": "Unlocker",
       "openness": "closed",
       "openness_verified": false,
-      "homepage": "https://www.emptyloop.com/unlocker/",
-      "download_page": "https://www.emptyloop.com/unlocker/",
+      "homepage": "https://sourceforge.net/app/unlocker-portable/",
+      "download_page": "https://sourceforge.net/app/unlocker-portable/",
       "official_hosts": [
-        "www.emptyloop.com",
-        "emptyloop.com"
+        "emptyloop.com",
+        "sourceforge.net",
+        "www.emptyloop.com"
       ],
       "abandoned": true
     },
@@ -189,8 +167,8 @@
       "name": "USB Safely Remove",
       "openness": "closed",
       "openness_verified": false,
-      "homepage": "https://safelyremove.com/",
-      "download_page": "https://safelyremove.com/",
+      "homepage": "https://safelyremove.com/index.htm",
+      "download_page": "https://safelyremove.com/index.htm",
       "official_hosts": [
         "safelyremove.com"
       ]

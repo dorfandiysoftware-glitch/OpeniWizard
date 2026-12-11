@@ -1,0 +1,66 @@
+{
+  "category": "virtual-machines",
+  "title": "Віртуальні машини",
+  "apps": [
+    {
+      "id": "qemu",
+      "name": "QEMU",
+      "openness": "foss",
+      "openness_verified": false,
+      "homepage": "https://www.qemu.org/",
+      "download_page": "https://www.qemu.org/download/#windows",
+      "official_hosts": [
+        "www.qemu.org",
+        "qemu.org"
+      ]
+    },
+    {
+      "id": "virtualbox",
+      "name": "VirtualBox",
+      "openness": "foss",
+      "openness_verified": false,
+      "homepage": "https://www.virtualbox.org/",
+      "download_page": "https://www.virtualbox.org/wiki/Downloads",
+      "official_hosts": [
+        "www.virtualbox.org",
+        "virtualbox.org"
+      ],
+      "notes": "Основа — відкритий код; Extension Pack — окрема пропрієтарна ліцензія."
+    },
+    {
+      "id": "vmware-workstation",
+      "name": "VMware Workstation",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion",
+      "download_page": "https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion",
+      "official_hosts": [
+        "www.vmware.com",
+        "vmware.com"
+      ]
+    },
+    {
+      "id": "dosbox-x",
+      "name": "DOSBox-X",
+      "openness": "foss",
+      "openness_verified": false,
+      "homepage": "https://dosbox-x.com/",
+      "download_page": "https://dosbox-x.com/",
+      "official_hosts": [
+        "dosbox-x.com"
+      ]
+    },
+    {
+      "id": "dosbox",
+      "name": "DOSBox",
+      "openness": "foss",
+      "openness_verified": false,
+      "homepage": "https://www.dosbox.com/",
+      "download_page": "https://www.dosbox.com/download.php?main=1",
+      "official_hosts": [
+        "www.dosbox.com",
+        "dosbox.com"
+      ]
+    }
+  ]
+}

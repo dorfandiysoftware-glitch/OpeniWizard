@@ -19,10 +19,11 @@
       "name": "NanaZip",
       "openness": "foss",
       "openness_verified": false,
-      "homepage": "https://github.com/M2Team/NanaZip",
-      "download_page": "https://github.com/M2Team/NanaZip",
+      "homepage": "https://nanazip.org/",
+      "download_page": "https://nanazip.org/",
       "official_hosts": [
-        "github.com"
+        "github.com",
+        "nanazip.org"
       ]
     },
     {
@@ -30,11 +31,13 @@
       "name": "WinRAR",
       "openness": "closed",
       "openness_verified": false,
-      "homepage": "https://www.win-rar.com/",
-      "download_page": "https://www.win-rar.com/",
+      "homepage": "https://www.rarlab.com/download.htm",
+      "download_page": "https://www.rarlab.com/download.htm",
       "official_hosts": [
-        "www.win-rar.com",
-        "win-rar.com"
+        "rarlab.com",
+        "win-rar.com",
+        "www.rarlab.com",
+        "www.win-rar.com"
       ]
     },
     {
@@ -43,10 +46,10 @@
       "openness": "closed",
       "openness_verified": false,
       "homepage": "https://www.winzip.com/",
-      "download_page": "https://www.winzip.com/",
+      "download_page": "https://www.winzip.com/en/download/winzip/",
       "official_hosts": [
-        "www.winzip.com",
-        "winzip.com"
+        "winzip.com",
+        "www.winzip.com"
       ]
     }
   ]

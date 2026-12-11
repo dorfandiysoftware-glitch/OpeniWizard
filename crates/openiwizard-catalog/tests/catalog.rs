@@ -74,5 +74,5 @@ fn all_catalog_files_are_valid_and_ids_unique() {
             n += 1;
         }
     }
-    assert!(n >= 10, "expected all category files, found {n}");
+    assert!(n >= 11, "expected all category files, found {n}");
 }

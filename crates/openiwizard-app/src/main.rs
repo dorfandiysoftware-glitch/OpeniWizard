@@ -17,6 +17,7 @@ const CATALOGS: &[&str] = &[
     include_str!("../../../catalog/office.json"),
     include_str!("../../../catalog/graphics.json"),
     include_str!("../../../catalog/players.json"),
+    include_str!("../../../catalog/virtual-machines.json"),
 ];
 
 fn to_item(a: &App) -> AppItem {

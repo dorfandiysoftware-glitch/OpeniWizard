@@ -8,10 +8,10 @@
       "openness": "closed",
       "openness_verified": false,
       "homepage": "https://www.avast.com/",
-      "download_page": "https://www.avast.com/",
+      "download_page": "https://www.avast.com/free-antivirus-download#pc",
       "official_hosts": [
-        "www.avast.com",
-        "avast.com"
+        "avast.com",
+        "www.avast.com"
       ]
     },
     {
@@ -20,22 +20,33 @@
       "openness": "foss",
       "openness_verified": false,
       "homepage": "https://www.clamav.net/",
-      "download_page": "https://www.clamav.net/",
+      "download_page": "https://www.clamav.net/downloads",
       "official_hosts": [
-        "www.clamav.net",
-        "clamav.net"
+        "clamav.net",
+        "www.clamav.net"
       ]
     },
     {
-      "id": "kaspersky",
-      "name": "Kaspersky",
+      "id": "malwarebytes",
+      "name": "Malwarebytes",
       "openness": "closed",
       "openness_verified": false,
-      "homepage": "https://www.kaspersky.com/",
-      "download_page": "https://www.kaspersky.com/",
+      "homepage": "https://www.malwarebytes.com/",
+      "download_page": "https://www.malwarebytes.com/",
       "official_hosts": [
-        "www.kaspersky.com",
-        "kaspersky.com"
+        "www.malwarebytes.com",
+        "malwarebytes.com"
+      ]
+    },
+    {
+      "id": "zillya",
+      "name": "Zillya!",
+      "openness": "closed",
+      "openness_verified": false,
+      "homepage": "https://zillya.ua/zillya_antivirus?product=zav",
+      "download_page": "https://zillya.ua/zillya_antivirus?product=zav",
+      "official_hosts": [
+        "zillya.ua"
       ]
     }
   ]
